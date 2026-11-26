@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>مرصد | كتالوج وطلبات المنشآت</title>
+  <title>مرصد | طلبات الميدان والمنشآت</title>
   <style>
     :root {
       --navy: #071a33;
@@ -55,6 +55,7 @@
     .body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
     .product h3 { font-size: 14px; line-height: 1.65; margin: 0; min-height: 46px; }
     .mono { font-family: monospace; }
+    .unit-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
     .price { font-size: 20px; font-weight: 900; color: var(--navy); margin: 10px 0 12px; }
     .price small { font-size: 12px; color: var(--muted); font-weight: 700; }
     .qty { display: grid; grid-template-columns: 38px 1fr 38px; gap: 6px; align-items: center; background: #edf2f7; border-radius: 12px; padding: 4px; }
@@ -88,18 +89,16 @@
           <div class="logo">M</div>
           <div>
             <b>مرصد</b>
-            <div class="small muted">توريد مباشر للمنشآت</div>
+            <div class="small muted">متابعة وتجهيز طلبات المنشآت</div>
           </div>
         </div>
         <div class="row gap">
-          <button class="btn btn-light btn-sm" id="importBtn">استيراد كتالوج</button>
-          <input id="catalogFile" type="file" accept=".json,.csv" hidden />
           <button class="btn btn-light btn-sm" onclick="openSavedOrders()">الطلبات (<span id="savedCount">0</span>)</button>
         </div>
       </div>
       <div class="hero">
-        <h1>اعرض الأصناف بوضوح، وحدد الكميات، وجهّز طلب المنشأة</h1>
-        <p>كتالوج مباشر للمنشآت والبقالات والمطاعم بأسعار واضحة بالريال السعودي.</p>
+        <h1>اعرض الأصناف بوضوح، وحدد الكميات، وسجّل احتياج المنشأة</h1>
+        <p>واجهة عملية للميدان والبقالات والمطاعم والمقاهي لعرض المنتجات والأسعار وتجهيز الطلبات بسرعة.</p>
       </div>
     </div>
   </header>
@@ -143,16 +142,16 @@
       <div class="modal-head">
         <div>
           <b>ملخص طلب المنشأة</b>
-          <div class="small muted">راجع الكميات واحفظ أو انسخ نص الطلب</div>
+          <div class="small muted">سجّل اسم المنشأة والحي والكميات ثم احفظ أو انسخ النص</div>
         </div>
         <button class="close" onclick="closeModal('cartModal')">×</button>
       </div>
       <div class="modal-content">
         <div id="cartLines"></div>
         <div class="form-grid" style="margin-top:15px">
-          <input id="orgName" class="input" placeholder="اسم المنشأة" />
-          <input id="orgArea" class="input" placeholder="الحي / الموقع" />
-          <textarea id="orderNotes" class="textarea full" placeholder="ملاحظات الطلب"></textarea>
+          <input id="orgName" class="input" placeholder="اسم المنشأة (مطعم / بقالة / مقهى)" />
+          <input id="orgArea" class="input" placeholder="الحي / الموقع في الرياض" />
+          <textarea id="orderNotes" class="textarea full" placeholder="ملاحظات (مثال: نواقص مستعجلة، كرتون/حبة، إلخ)"></textarea>
         </div>
         <div class="line">
           <b>الإجمالي التقديري</b>
@@ -182,15 +181,50 @@
   <script>
     'use strict';
 
-    const KEYS = {
-      products: 'marsad_catalog_items_v3',
-      orders: 'marsad_orders_list_v3',
-      cart: 'marsad_cart_v3'
-    };
+    // حدّث قائمة CATALOG_ITEMS كل أربعاء ببياناتك الجاهزة
+    const CATALOG_ITEMS = [
+      {
+        id: '101',
+        name: 'مياه شرب معبأة 40×330 مل',
+        barcode: '6281000000101',
+        price: 15.00,
+        category: 'مشروبات ومياه',
+        unitLabel: 'عبوة / كرتون (40 حبة)',
+        image: ''
+      },
+      {
+        id: '102',
+        name: 'مشروب غازي كولا 24×330 مل',
+        barcode: '6281000000102',
+        price: 48.00,
+        category: 'مشروبات ومياه',
+        unitLabel: 'كرتون (24 حبة)',
+        image: ''
+      },
+      {
+        id: '103',
+        name: 'زيت طهي نباتي 1.5 لتر',
+        barcode: '6281000000103',
+        price: 22.00,
+        category: 'زيوت ومواد غذائية',
+        unitLabel: 'حبة (1.5 لتر)',
+        image: ''
+      },
+      {
+        id: '104',
+        name: 'حليب طويل الأجل 1 لتر',
+        barcode: '6281000000104',
+        price: 6.50,
+        category: 'ألبان ومقاهي',
+        unitLabel: 'حبة (1 لتر)',
+        image: ''
+      }
+    ];
+
+    const ORDERS_KEY = 'marsad_field_orders_v1';
     const PAGE_SIZE = 48;
 
-    let products = [];
-    let orders = [];
+    let orders = loadOrders();
     let cart = {};
     let currentPage = 1;
 
@@ -217,8 +251,8 @@
         .trim();
     }
 
-    function cleanImageUrl(raw) {
-      let s = String(raw ?? '').trim();
+    function cleanImg(u) {
+      let s = String(u ?? '').trim();
       if (!s) return '';
       if (s.startsWith('//')) s = 'https:' + s;
       return s;
@@ -232,45 +266,21 @@
       window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
     }
 
-    function safeParse(key, fallback) {
+    function loadOrders() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (_) { return fallback; }
+        const raw = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (_) { return []; }
     }
 
-    function saveAll() {
-      try {
-        localStorage.setItem(KEYS.products, JSON.stringify(products));
-        localStorage.setItem(KEYS.orders, JSON.stringify(orders));
-        localStorage.setItem(KEYS.cart, JSON.stringify(cart));
-      } catch (_) {}
-    }
-
-    function parseItems(list) {
-      const accepted = [];
-      list.forEach((item, idx) => {
-        const name = String(item.product_name || item.name || item.title || '').trim();
-        const priceNum = Number(item.price ?? item.sale_price ?? item.unit_price);
-        if (!name || !Number.isFinite(priceNum) || priceNum <= 0) return;
-
-        const imgRaw = item.image_reference ?? item.image ?? item.image_url ?? item.img ?? item.photo ?? item.thumbnail ?? '';
-        accepted.push({
-          id: String(item.product_id || item.id || ('p_' + (idx + 1))),
-          name,
-          barcode: String(item.barcode || item.ean || '').trim(),
-          price: priceNum,
-          category: String(item.category || item.section || 'متنوع').trim() || 'متنوع',
-          image: cleanImageUrl(imgRaw)
-        });
-      });
-      return accepted;
+    function saveOrders() {
+      try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (_) {}
     }
 
     function populateCategories() {
       const sel = document.getElementById('category');
       const prev = sel.value;
-      const cats = [...new Set(products.map(p => p.category || 'متنوع'))].sort((a, b) => a.localeCompare(b, 'ar'));
+      const cats = [...new Set(CATALOG_ITEMS.map(p => p.category || 'متنوع'))].sort((a, b) => a.localeCompare(b, 'ar'));
       sel.innerHTML = '<option value="ALL">جميع الأقسام</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       sel.value = cats.includes(prev) ? prev : 'ALL';
     }
@@ -278,11 +288,11 @@
     function getFilteredProducts() {
       const q = normAr(document.getElementById('search').value);
       const cat = document.getElementById('category').value;
-      return products.filter(p => {
+      return CATALOG_ITEMS.filter(p => {
         const matchCat = cat === 'ALL' || (p.category || 'متنوع') === cat;
         if (!matchCat) return false;
         if (!q) return true;
-        return normAr([p.name, p.barcode, p.category].join(' ')).includes(q);
+        return normAr([p.name, p.barcode, p.category, p.unitLabel].join(' ')).includes(q);
       });
     }
 
@@ -323,29 +333,31 @@
 
       document.getElementById('productGrid').innerHTML = pageItems.map(p => {
         const qty = cart[p.id] || 0;
-        const pidAttr = esc(p.id);
+        const img = cleanImg(p.image);
+        const pid = esc(p.id);
         return `
           <article class="card product">
             <div class="pic">
-              ${p.image
-                ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" data-img-fallback="1" />`
-                : `<div class="no-img">لا يوجد رابط صورة في الملف</div>`
+              ${img
+                ? `<img src="${esc(img)}" alt="${esc(p.name)}" data-img-fallback="1" />`
+                : `<div class="no-img">لا توجد صورة مضافة</div>`
               }
               <span class="tag">${esc(p.category)}</span>
             </div>
             <div class="body">
               <div>
                 <h3>${esc(p.name)}</h3>
+                ${p.unitLabel ? `<div class="unit-note">${esc(p.unitLabel)}</div>` : ''}
                 ${p.barcode ? `<div class="small muted mono">${esc(p.barcode)}</div>` : ''}
                 <div class="price">${money(p.price)} <small>ر.س</small></div>
               </div>
               ${qty
                 ? `<div class="qty">
-                     <button data-qty-id="${pidAttr}" data-delta="-1">−</button>
+                     <button data-qty-id="${pid}" data-delta="-1">−</button>
                      <span>${qty}</span>
-                     <button data-qty-id="${pidAttr}" data-delta="1">＋</button>
+                     <button data-qty-id="${pid}" data-delta="1">＋</button>
                    </div>`
-                : `<button class="btn btn-primary" style="width:100%" data-qty-id="${pidAttr}" data-delta="1">＋ إضافة للطلب</button>`
+                : `<button class="btn btn-primary" style="width:100%" data-qty-id="${pid}" data-delta="1">＋ إضافة للطلب</button>`
               }
             </div>
           </article>
@@ -357,7 +369,6 @@
       const next = Math.max(0, (cart[id] || 0) + delta);
       if (next) cart[id] = next;
       else delete cart[id];
-      saveAll();
       renderCatalog();
       updateCartBar();
       if (document.getElementById('cartModal').classList.contains('open')) renderCartModal();
@@ -366,7 +377,7 @@
     function getCartSummary() {
       let total = 0, units = 0, lines = [];
       for (const [id, q] of Object.entries(cart)) {
-        const p = products.find(x => String(x.id) === String(id));
+        const p = CATALOG_ITEMS.find(x => String(x.id) === String(id));
         if (p && q > 0) {
           const sub = Number(p.price) * q;
           total += sub;
@@ -413,20 +424,24 @@
       document.getElementById('cartTotal').textContent = money(s.total);
     }
 
-    function buildOrderText() {
-      const s = getCartSummary();
-      const org = document.getElementById('orgName').value.trim() || 'غير محدد';
-      const area = document.getElementById('orgArea').value.trim() || 'غير محدد';
-      const notes = document.getElementById('orderNotes').value.trim();
+    function buildOrderText(o) {
+      const org = o ? o.org : (document.getElementById('orgName').value.trim() || 'غير محدد');
+      const area = o ? o.area : (document.getElementById('orgArea').value.trim() || 'غير محدد');
+      const notes = o ? o.notes : document.getElementById('orderNotes').value.trim();
+      const lines = o ? o.lines : getCartSummary().lines.map(x => ({
+        name: x.p.name, q: x.q, price: x.p.price, subtotal: x.total
+      }));
+      const units = o ? o.units : getCartSummary().units;
+      const total = o ? o.total : getCartSummary().total;
       return [
-        'طلب توريد — مرصد',
+        'طلب منشأة — مرصد',
         `المنشأة: ${org}`,
-        `الموقع: ${area}`,
+        `الحي / الموقع: ${area}`,
         '----------------',
-        ...s.lines.map((x, i) => `${i + 1}. ${x.p.name} — ${x.q} × ${money(x.p.price)} = ${money(x.total)} ر.س`),
+        ...lines.map((l, i) => `${i + 1}. ${l.name} — ${l.q} × ${money(l.price)} = ${money(l.subtotal)} ر.س`),
         '----------------',
-        `إجمالي الوحدات: ${s.units}`,
-        `الإجمالي: ${money(s.total)} ر.س`,
+        `إجمالي الوحدات: ${units}`,
+        `الإجمالي: ${money(total)} ر.س`,
         notes ? `ملاحظات: ${notes}` : ''
       ].filter(Boolean).join('\n');
     }
@@ -470,8 +485,8 @@
         units: s.units,
         lines: s.lines.map(x => ({ id: x.p.id, name: x.p.name, q: x.q, price: x.p.price, subtotal: x.total }))
       });
+      saveOrders();
       cart = {};
-      saveAll();
       document.getElementById('orgName').value = '';
       document.getElementById('orgArea').value = '';
       document.getElementById('orderNotes').value = '';
@@ -500,79 +515,13 @@
       openModal('ordersModal');
     }
 
-    function parseCSVLine(line) {
-      const out = [];
-      let cur = '', inQ = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-          else inQ = !inQ;
-        } else if (ch === ',' && !inQ) {
-          out.push(cur); cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur);
-      return out;
-    }
-
-    function importCatalog(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const raw = String(reader.result || '').replace(/^\uFEFF/, '');
-          let rows = [];
-          if (file.name.toLowerCase().endsWith('.json')) {
-            const j = JSON.parse(raw);
-            rows = Array.isArray(j) ? j : (Array.isArray(j.products) ? j.products : []);
-          } else {
-            const lines = raw.split(/\r?\n/).filter(Boolean);
-            if (lines.length < 2) throw new Error('EMPTY');
-            const headers = parseCSVLine(lines[0]).map(h => h.trim());
-            rows = lines.slice(1).map(ln => {
-              const vals = parseCSVLine(ln);
-              const obj = {};
-              headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ''; });
-              return obj;
-            });
-          }
-          const parsed = parseItems(rows);
-          if (!parsed.length) return toast('الملف لا يحتوي أصنافاً صالحة بالاسم والسعر');
-          products = parsed;
-          cart = {};
-          currentPage = 1;
-          saveAll();
-          populateCategories();
-          renderCatalog();
-          updateCartBar();
-          toast(`تم تحميل ${products.length} صنف`);
-        } catch (_) {
-          toast('تعذر قراءة الملف');
-        }
-        e.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
     document.addEventListener('click', (e) => {
       const qtyBtn = e.target.closest('[data-qty-id]');
       if (qtyBtn) return setQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
       const copyBtn = e.target.closest('[data-copy-order]');
       if (copyBtn) {
         const found = orders.find(o => o.id === copyBtn.dataset.copyOrder);
-        if (found) {
-          const txt = [
-            'طلب توريد — مرصد',
-            `المنشأة: ${found.org || 'غير محدد'}`,
-            ...(found.lines || []).map((l, i) => `${i + 1}. ${l.name} — ${l.q} × ${money(l.price)} = ${money(l.subtotal)} ر.س`),
-            `الإجمالي: ${money(found.total)} ر.س`
-          ].join('\n');
-          copyText(txt);
-        }
+        if (found) copyText(buildOrderText(found));
         return;
       }
       if (e.target.classList.contains('modal')) e.target.classList.remove('open');
@@ -583,19 +532,14 @@
       if (img && img.tagName === 'IMG' && img.dataset.imgFallback) {
         const fb = document.createElement('div');
         fb.className = 'no-img';
-        fb.textContent = 'تعذر تحميل الصورة من الرابط';
+        fb.textContent = 'تعذر تحميل الصورة';
         img.replaceWith(fb);
       }
     }, true);
 
     document.getElementById('search').addEventListener('input', () => { currentPage = 1; renderCatalog(); });
     document.getElementById('category').addEventListener('change', () => { currentPage = 1; renderCatalog(); });
-    document.getElementById('importBtn').addEventListener('click', () => document.getElementById('catalogFile').click());
-    document.getElementById('catalogFile').addEventListener('change', importCatalog);
 
-    products = safeParse(KEYS.products, []);
-    orders = safeParse(KEYS.orders, []);
-    cart = safeParse(KEYS.cart, {});
     populateCategories();
     renderCatalog();
     updateCartBar();
