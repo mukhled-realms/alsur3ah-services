@@ -1,20 +1,16 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#081a33">
-  <meta name="description" content="مرصد للتوريد الذكي — أفضل سعر واصل للبقالات والمطاعم والمنشآت.">
-  <meta property="og:title" content="مرصد | التوريد الذكي للمنشآت">
-  <meta property="og:description" content="اطلب احتياجك اليومي من المواد الغذائية والاستهلاكية بأفضل تكلفة واصلة.">
-  <meta property="og:type" content="website">
-  <title>مرصد | التوريد الذكي للبقالات والمطاعم</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081a33" />
+  <title>مرصد | كتالوج وطلبات المنشآت</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <script>
     tailwind.config = {
@@ -23,450 +19,688 @@
           fontFamily: { sans: ['Tajawal', 'sans-serif'] },
           colors: {
             navy: '#081a33',
-            sky: '#0ea5e9',
-            gold: '#fbbf24',
-            wa: '#25D366',
-            emerald: '#10b981'
+            brand: '#0ea5e9',
+            accent: '#f59e0b'
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
       font-family: 'Tajawal', sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom));
-      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
-    .hero {
+    .hero-bg {
       background:
-        radial-gradient(circle at 10% 15%, rgba(14,165,233,.25), transparent 35%),
-        radial-gradient(circle at 90% 85%, rgba(251,191,36,.16), transparent 32%),
-        linear-gradient(145deg, #051326, #0a2342 58%, #12345e);
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.16), transparent 34%),
+        linear-gradient(145deg, #051224 0%, #0a2240 60%, #103259 100%);
     }
-    .glass {
-      background: rgba(255,255,255,.10);
-      border: 1px solid rgba(255,255,255,.16);
-      backdrop-filter: blur(12px);
+    .product-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 8px 24px rgba(15,23,42,.05);
+    @media (hover: hover) {
+      .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+        border-color: #cbd5e1;
+      }
     }
-    .live-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34,197,94,.6);
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } }
-    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-    @media (min-width: 768px) { body { padding-bottom: 0; } }
   </style>
 </head>
+<body>
 
-<body class="antialiased">
-
-  <!-- TOP STATUS BAR -->
-  <div class="bg-navy text-white px-3 py-2 border-b border-white/10">
-    <div class="max-w-5xl mx-auto flex justify-between items-center text-xs">
-      <div class="flex items-center gap-2">
-        <span class="live-dot"></span>
-        <span>رصد الأسعار والتوريد نشط الآن</span>
-      </div>
-      <button onclick="toggleOperatorModal()" class="text-gold font-bold hover:underline flex items-center gap-1">
-        <i class="fa-solid fa-calculator"></i>
-        <span>حاسبة المشغّل</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- HERO SECTION -->
-  <header class="hero text-white px-4 pt-8 pb-16 rounded-b-[2.5rem] relative">
-    <div class="max-w-5xl mx-auto text-center lg:text-right grid lg:grid-cols-2 gap-8 items-center">
-      <div>
-        <div class="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs mb-4">
-          <i class="fa-solid fa-chart-line text-gold"></i>
-          <span>منصة مرصد — التوريد الذكي للبقالات والمطاعم</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl font-black leading-tight">
-          وفّر في مشترياتك،
-          <br>
-          <span class="text-gold">واستلم بأفضل سعر واصل</span>
-        </h1>
-
-        <p class="text-slate-300 text-sm sm:text-base leading-7 mt-3 max-w-lg mx-auto lg:mx-0">
-          نقارن لك أسعار الجملة والنشرات والعروض ونؤمّن لك الكمية المطلوبة حتى باب محلك دون عناء البحث أو تشتت الموردين.
-        </p>
-
-        <div class="flex flex-wrap gap-3 mt-6 justify-center lg:justify-start">
-          <a href="#order-section" class="bg-wa hover:bg-green-600 text-white px-6 py-3.5 rounded-xl font-black flex items-center gap-2 shadow-lg">
-            <i class="fa-solid fa-cart-plus"></i>
-            <span>اطلب تسعيرة سريعة</span>
-          </a>
-          <a href="#catalog" class="glass hover:bg-white/20 px-5 py-3.5 rounded-xl font-bold flex items-center gap-2">
-            <i class="fa-solid fa-boxes-stacked text-gold"></i>
-            <span>الأصناف الأكثر طلباً</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- VALUE PROPOSITION CARD -->
-      <div class="card rounded-3xl p-6 text-slate-800 text-right">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
-          <div>
-            <span class="text-xs text-sky font-black">لماذا يختارنا أصحاب المحلات؟</span>
-            <h2 class="font-black text-lg text-navy">ميزة مرصد التنفيذية</h2>
+  <header class="hero-bg text-white px-4 pt-7 pb-14 rounded-b-[2rem] shadow-md">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-brand/20 border border-brand/40 flex items-center justify-center text-brand text-lg font-black">
+            <i class="fa-solid fa-layer-group"></i>
           </div>
-          <i class="fa-solid fa-truck-fast text-2xl text-sky"></i>
+          <div>
+            <div class="font-black text-lg leading-tight">مرصد</div>
+            <div class="text-[11px] text-slate-300">توريد مباشر للمنشآت</div>
+          </div>
         </div>
-        <ul class="space-y-3 text-sm">
-          <li class="flex items-start gap-2.5">
-            <i class="fa-solid fa-circle-check text-emerald mt-1"></i>
-            <span><b>توفير حقيقي:</b> نرصد أقل سعر متاح في السوق ونعطيك السعر النهائي الواصل لمحلك.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <i class="fa-solid fa-circle-check text-emerald mt-1"></i>
-            <span><b>تأمين الكميات:</b> حتى لو كان العرض محدوداً، نجمع لك الكمية من أكثر من مصدر.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <i class="fa-solid fa-circle-check text-emerald mt-1"></i>
-            <span><b>سرعة ووضوح:</b> ترفع قائمة احتياجك في دقيقة، ويصلك العرض المؤكد فوراً.</span>
-          </li>
-        </ul>
+
+        <div class="flex items-center gap-2">
+          <button
+            onclick="openSavedOrdersModal()"
+            class="bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-clock-rotate-left text-brand"></i>
+            <span>المحفوظة</span>
+            <span id="savedOrdersBadge" class="bg-white/15 px-1.5 py-0.5 rounded-md text-[11px]">0</span>
+          </button>
+
+          <button
+            onclick="openCartDrawer()"
+            class="bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition"
+          >
+            <i class="fa-solid fa-bag-shopping text-accent"></i>
+            <span>السلة</span>
+            <span id="headerCartBadge" class="bg-accent text-navy font-black px-2 py-0.5 rounded-full text-xs">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl">
+        <h1 class="text-2xl sm:text-4xl font-black leading-snug">
+          اختر احتياج منشأتك، وحدد الكميات، وجهّز طلبك بوضوح
+        </h1>
+        <p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-7">
+          قائمة أصناف منظمة بأسعار واضحة بالريال السعودي تناسب البقالات والمطاعم والمنشآت.
+        </p>
       </div>
     </div>
   </header>
 
-  <!-- TRUST METRICS -->
-  <section class="max-w-4xl mx-auto px-4 -mt-7 relative z-10">
-    <div class="card rounded-2xl grid grid-cols-3 text-center py-4 px-2">
-      <div>
-        <b class="text-navy text-base sm:text-lg font-black block">+2,500</b>
-        <span class="text-[11px] sm:text-xs text-slate-500">صنف مرصود</span>
+  <main class="max-w-6xl mx-auto px-4 -mt-6">
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 sm:p-4 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_220px] gap-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            id="searchInput"
+            type="search"
+            oninput="renderCatalog()"
+            placeholder="ابحث باسم المنتج أو الباركود..."
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl pr-10 pl-3.5 py-2.5 text-sm focus:bg-white focus:border-brand focus:outline-none"
+          />
+        </div>
+
+        <select
+          id="categorySelect"
+          onchange="renderCatalog()"
+          aria-label="تصفية حسب القسم"
+          class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:border-brand focus:outline-none"
+        >
+          <option value="ALL">جميع الأقسام</option>
+        </select>
       </div>
-      <div class="border-x border-slate-200">
-        <b class="text-sky text-base sm:text-lg font-black block">8% - 15%</b>
-        <span class="text-[11px] sm:text-xs text-slate-500">متوسط التوفير</span>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 mt-3 pt-2.5 border-t border-slate-100">
+        <span id="resultsCount">جاري تحميل الأصناف...</span>
+        <button onclick="resetFilters()" class="text-brand font-bold hover:underline">إعادة ضبط الفلاتر</button>
       </div>
-      <div>
-        <b class="text-emerald text-base sm:text-lg font-black block">توريد مباشر</b>
-        <span class="text-[11px] sm:text-xs text-slate-500">حتى باب المنشأة</span>
-      </div>
+    </section>
+
+    <section id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center mt-4">
+      <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2"></i>
+      <p class="font-bold text-slate-700 text-sm">لا توجد أصناف مطابقة للبحث الحالي</p>
+      <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-brand hover:underline">عرض جميع الأصناف</button>
     </div>
-  </section>
-
-  <main class="max-w-5xl mx-auto px-4">
-
-    <!-- FAST MOVING CATEGORIES / CATALOG -->
-    <section id="catalog" class="py-12">
-      <div class="text-center mb-6">
-        <span class="text-sky font-black text-xs">تصفح الاحتياجات</span>
-        <h2 class="text-2xl font-black text-navy mt-1">الأقسام سريعة الحركة</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">اختر القسم أو أضف الأصناف مباشرة لقائمة طلبك</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-3">
-              <i class="fa-solid fa-bottle-droplet"></i>
-            </div>
-            <h3 class="font-black text-navy text-lg">الزيوت والسمن</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-6">زيوت الطبخ والقلي (كرتون / جالون) بأفضل عروض الجملة والنشرات.</p>
-          </div>
-          <button onclick="quickAddItem('زيوت طبخ وقلي')" class="mt-4 w-full bg-navy text-white py-2.5 rounded-xl text-xs font-bold hover:bg-slate-800">
-            + أضف لطلب التسعير
-          </button>
-        </div>
-
-        <div class="card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-3">
-              <i class="fa-solid fa-wheat-awn"></i>
-            </div>
-            <h3 class="font-black text-navy text-lg">الأرز والسكر والدقيق</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-6">أكياس وعبوات بالجملة للمطاعم والبقالات مع ضمان التوفر.</p>
-          </div>
-          <button onclick="quickAddItem('أرز / سكر / دقيق')" class="mt-4 w-full bg-navy text-white py-2.5 rounded-xl text-xs font-bold hover:bg-slate-800">
-            + أضف لطلب التسعير
-          </button>
-        </div>
-
-        <div class="card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-3">
-              <i class="fa-solid fa-mug-hot"></i>
-            </div>
-            <h3 class="font-black text-navy text-lg">المشروبات والحليب والألبان</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-6">حليب طويل الأجل، مياه، عصائر، ومشروبات غازية بالكرتون.</p>
-          </div>
-          <button onclick="quickAddItem('مشروبات وحليب ومياه')" class="mt-4 w-full bg-navy text-white py-2.5 rounded-xl text-xs font-bold hover:bg-slate-800">
-            + أضف لطلب التسعير
-          </button>
-        </div>
-
-        <div class="card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-xl mb-3">
-              <i class="fa-solid fa-jar"></i>
-            </div>
-            <h3 class="font-black text-navy text-lg">المعلبات والصلصات</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-6">معجون طماطم، تونة، فول، وبهارات أساسية للمطاعم والتموينات.</p>
-          </div>
-          <button onclick="quickAddItem('معلبات وصلصات')" class="mt-4 w-full bg-navy text-white py-2.5 rounded-xl text-xs font-bold hover:bg-slate-800">
-            + أضف لطلب التسعير
-          </button>
-        </div>
-
-        <div class="card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-3">
-              <i class="fa-solid fa-pump-soap"></i>
-            </div>
-            <h3 class="font-black text-navy text-lg">المنظفات والورقيات</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-6">مناديل، أكياس نفايات، صابون، ومستلزمات النظافة والتغليف.</p>
-          </div>
-          <button onclick="quickAddItem('منظفات وورقيات')" class="mt-4 w-full bg-navy text-white py-2.5 rounded-xl text-xs font-bold hover:bg-slate-800">
-            + أضف لطلب التسعير
-          </button>
-        </div>
-
-        <div class="card rounded-2xl p-5 flex flex-col justify-between border-sky/40 bg-sky/5">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-sky text-white flex items-center justify-center text-xl mb-3">
-              <i class="fa-solid fa-list-check"></i>
-            </div>
-            <h3 class="font-black text-navy text-lg">طلب قائمة كاملة</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-6">عندك فاتورة مورد وتبي نقارنها لك؟ اكتب الأصناف ونعطيك السعر الأوفر.</p>
-          </div>
-          <a href="#order-section" class="mt-4 w-full bg-sky text-white py-2.5 rounded-xl text-xs font-bold text-center block">
-            اكتب قائمة احتياجك
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- DEMAND REQUEST FORM (B2B ORDER) -->
-    <section id="order-section" class="pb-14">
-      <div class="card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto border-t-4 border-t-navy">
-        <div class="mb-6">
-          <span class="text-sky font-black text-xs">محرك الطلبات العكسية</span>
-          <h2 class="text-xl sm:text-2xl font-black text-navy mt-1">ارفع احتياج منشأتك الآن</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">اكتب الأصناف والكميات المطلوبة، وسنرد عليك بأفضل عرض سعر واصل.</p>
-        </div>
-
-        <form onsubmit="submitB2BOrder(event)" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم البقالة / المطعم *</label>
-              <input id="orgName" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:bg-white" placeholder="مثال: تموينات البركة">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الحي / الموقع *</label>
-              <input id="orgLocation" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:bg-white" placeholder="مثال: حي الروضة">
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">نوع النشاط</label>
-              <select id="orgType" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-slate-50">
-                <option value="بقالة / تموينات">بقالة / تموينات</option>
-                <option value="مطعم / كافيه">مطعم / كافيه</option>
-                <option value="مخبز / حلويات">مخبز / حلويات</option>
-                <option value="منشأة أخرى">منشأة أخرى</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">وقت التوريد المطلوب</label>
-              <select id="deliveryTime" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-slate-50">
-                <option value="اليوم (عاجل)">اليوم (عاجل)</option>
-                <option value="غداً صباحاً">غداً صباحاً</option>
-                <option value="خلال 48 ساعة">خلال 48 ساعة</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">الأصناف والكميات المطلوبة (كرتون / حبة / كيس) *</label>
-            <textarea id="orderItems" required rows="4" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:bg-white" placeholder="مثال:&#10;- 15 كرتون زيت عافية 1.5 لتر&#10;- 10 أكياس أرز بسمتي 10 كيلو&#10;- 20 كرتون حليب السعودية"></textarea>
-          </div>
-
-          <button type="submit" class="w-full bg-wa hover:bg-green-600 text-white font-black py-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-base">
-            <i class="fa-brands fa-whatsapp text-xl"></i>
-            <span>إرسال الطلب للحصول على أفضل تسعيرة</span>
-          </button>
-        </form>
-      </div>
-    </section>
-
   </main>
 
-  <!-- OPERATOR HIDDEN MODAL (FIRST DEAL LANDED COST ENGINE) -->
-  <div id="operatorModal" class="fixed inset-0 bg-navy/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl my-auto">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-[11px] font-black text-sky">MARSAD | DEAL CONTROL</span>
-          <h3 class="font-black text-lg text-navy">حاسبة التكلفة الواصلة والقرار</h3>
+  <div id="stickyCartBar" class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 z-40 shadow-[0_-6px_24px_rgba(15,23,42,0.08)]">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] text-slate-500">إجمالي السلة التقديري</div>
+        <div class="font-black text-navy text-base sm:text-lg">
+          <span id="stickyTotal">0.00</span> <span class="text-xs font-bold text-slate-500">ر.س</span>
+          <span id="stickyItemsCount" class="text-xs font-bold text-brand mr-2">(0 صنف / 0 وحدة)</span>
         </div>
-        <button onclick="toggleOperatorModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+      </div>
+
+      <button
+        onclick="openCartDrawer()"
+        class="bg-navy hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition"
+      >
+        <span>مراجعة الطلب</span>
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة السلة وتجهيز الطلب -->
+  <div id="cartModal" class="fixed inset-0 bg-navy/70 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="font-black text-navy text-base sm:text-lg">ملخص طلب المنشأة</h2>
+          <p class="text-xs text-slate-500">راجع الكميات وأدخل بيانات المنشأة لتجهيز أو حفظ الطلب</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">إجمالي تكلفة الشراء من المورد/العرض (ريال)</label>
-          <input id="calcPurchase" type="number" step="0.01" oninput="runDealMath()" class="w-full border border-slate-200 rounded-xl px-3 py-2.5" placeholder="مثال: 850">
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">تكلفة النقل/المشوار</label>
-            <input id="calcLogistics" type="number" step="0.01" oninput="runDealMath()" class="w-full border border-slate-200 rounded-xl px-3 py-2.5" placeholder="مثال: 40">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">رسوم/تحميل/هدر</label>
-            <input id="calcFees" type="number" step="0.01" oninput="runDealMath()" class="w-full border border-slate-200 rounded-xl px-3 py-2.5" placeholder="مثال: 10">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">سعر البيع المتفق عليه للبقالة (ريال)</label>
-          <input id="calcRevenue" type="number" step="0.01" oninput="runDealMath()" class="w-full border border-slate-200 rounded-xl px-3 py-2.5" placeholder="مثال: 1050">
+      <div id="cartItemsContainer" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input
+            id="customerOrg"
+            type="text"
+            placeholder="اسم المنشأة (بقالة / مطعم / إلخ)"
+            class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand focus:outline-none"
+          />
+          <input
+            id="customerArea"
+            type="text"
+            placeholder="الحي / الموقع"
+            class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand focus:outline-none"
+          />
         </div>
 
-        <div id="calcResultBox" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mt-3 space-y-1.5">
-          <div class="flex justify-between text-xs">
-            <span class="text-slate-500">التكلفة الواصلة الفعلية:</span>
-            <b id="resLanded" class="text-navy">0.00 ريال</b>
-          </div>
-          <div class="flex justify-between text-xs">
-            <span class="text-slate-500">صافي الربح المتوقع:</span>
-            <b id="resProfit" class="text-emerald">0.00 ريال</b>
-          </div>
-          <div class="flex justify-between text-xs">
-            <span class="text-slate-500">هامش الربح:</span>
-            <b id="resMargin" class="text-navy">0.0%</b>
-          </div>
-          <div id="resDecision" class="mt-2 pt-2 border-t border-slate-200 text-center font-black text-xs py-1.5 rounded-lg bg-slate-200 text-slate-700">
-            أدخل الأرقام لتقييم الصفقة
-          </div>
+        <div class="flex items-center justify-between text-sm pt-1">
+          <span class="font-bold text-slate-600">الإجمالي التقديري:</span>
+          <span class="font-black text-navy text-lg"><span id="modalTotal">0.00</span> ر.س</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            onclick="copyAndSaveOrder()"
+            class="bg-navy hover:bg-slate-800 text-white font-black py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+          >
+            <i class="fa-regular fa-copy"></i>
+            <span>نسخ وحفظ الطلب</span>
+          </button>
+
+          <button
+            onclick="shareOrderText()"
+            class="bg-white hover:bg-slate-100 border border-slate-300 text-navy font-bold py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+          >
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>مشاركة نص الطلب</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="bg-navy text-slate-400 py-8 px-4 text-center text-xs">
-    <p class="text-white font-bold mb-1">منصة مرصد للتوريد الذكي (MARSAD)</p>
-    <p>© <span id="year"></span> جميع الحقوق محفوظة — خدمة توريد المنشآت والتموينات.</p>
-  </footer>
+  <!-- نافذة الطلبات المحفوظة محلياً -->
+  <div id="savedOrdersModal" class="fixed inset-0 bg-navy/70 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="font-black text-navy text-base sm:text-lg">الطلبات المحفوظة على هذا الجهاز</h2>
+          <p class="text-xs text-slate-500">سجل محلي لتجهيز الطلبات أثناء الزيارات الميدانية</p>
+        </div>
+        <button onclick="closeSavedOrdersModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-  <!-- MOBILE BOTTOM BAR -->
-  <nav class="fixed bottom-0 inset-x-0 md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200 z-40 safe-bottom shadow-[0_-6px_20px_rgba(15,23,42,.08)]">
-    <div class="grid grid-cols-4 max-w-lg mx-auto">
-      <a id="callBtn" href="#" class="min-h-[64px] flex flex-col justify-center items-center gap-1 text-navy">
-        <i class="fa-solid fa-phone text-base"></i>
-        <span class="text-[10px] font-black">اتصال</span>
-      </a>
-      <a href="#catalog" class="min-h-[64px] flex flex-col justify-center items-center gap-1 text-navy">
-        <i class="fa-solid fa-boxes-stacked text-base"></i>
-        <span class="text-[10px] font-black">الأقسام</span>
-      </a>
-      <a href="#order-section" class="min-h-[64px] flex flex-col justify-center items-center gap-1 text-navy">
-        <i class="fa-solid fa-file-invoice text-base"></i>
-        <span class="text-[10px] font-black">اطلب تسعيرة</span>
-      </a>
-      <button onclick="openWA('مرحباً مرصد، أرغب في الاستفسار عن أسعار التوريد لمنشأتي.')" class="min-h-[64px] flex flex-col justify-center items-center gap-1 text-green-600 bg-green-50/70">
-        <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span class="text-[10px] font-black">واتساب</span>
-      </button>
+      <div id="savedOrdersList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+        <button onclick="clearSavedOrders()" class="text-xs font-bold text-red-600 hover:underline">مسح المحفوظات</button>
+        <button onclick="closeSavedOrdersModal()" class="bg-navy text-white px-4 py-2 rounded-xl text-xs font-bold">إغلاق</button>
+      </div>
     </div>
-  </nav>
+  </div>
+
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-[60] hidden"></div>
 
   <script>
-    const CONTACT = Object.freeze({
-      wa: '966577619578',
-      phone: '+966577619578'
-    });
+    // لا يوجد رقم جوال مضمّن هنا؛ إذا أردت ربط واتساب لاحقاً ضع الرقم في OPERATOR_WHATSAPP
+    const OPERATOR_WHATSAPP = "";
+    const STORAGE_KEY = "marsad_saved_orders_v1";
 
-    function openWA(message) {
-      window.location.href = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(message)}`;
+    const SAMPLE_PRODUCTS = [
+      {
+        id: "1",
+        name: "بطانية فلانيل أنساج مزدوج سادة 200×220 سم",
+        barcode: "4401002222270",
+        price: 42.99,
+        category: "ضيافة ومفروشات",
+        image: ""
+      },
+      {
+        id: "2",
+        name: "مناشف 6 قطع 30×30 سم",
+        barcode: "4401002479610",
+        price: 10.00,
+        category: "ضيافة ومفروشات",
+        image: ""
+      },
+      {
+        id: "3",
+        name: "بندة بودرة كاكاو 227 جرام",
+        barcode: "6281174040840",
+        price: 20.00,
+        category: "مواد غذائية",
+        image: ""
+      },
+      {
+        id: "4",
+        name: "برايم غلاية بلاستيكية 1.7 لتر 1850-2200 واط",
+        barcode: "6287022618320",
+        price: 45.00,
+        category: "أجهزة ومعدات",
+        image: ""
+      },
+      {
+        id: "5",
+        name: "برايم ميكروويف يدوي 20 لتر 1100 واط",
+        barcode: "6287022618330",
+        price: 199.00,
+        category: "أجهزة ومعدات",
+        image: ""
+      },
+      {
+        id: "6",
+        name: "أروى مياه 40 × 330 مل",
+        barcode: "5449000088040",
+        price: 15.00,
+        category: "مياه ومشروبات",
+        image: ""
+      }
+    ];
+
+    let PRODUCTS = [...SAMPLE_PRODUCTS];
+    const cart = {};
+
+    async function initProducts() {
+      try {
+        const res = await fetch("./products.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            PRODUCTS = data.map((item, idx) => ({
+              id: String(item.product_id || item.id || idx + 1),
+              name: String(item.product_name || item.name || "").trim(),
+              barcode: String(item.barcode || "").trim(),
+              price: Number(item.price) || 0,
+              category: String(item.category || "متنوع").trim() || "متنوع",
+              image: String(item.image_reference || item.image || "").trim()
+            })).filter(p => p.name && p.price > 0);
+          }
+        }
+      } catch (_) {}
+
+      populateCategories();
+      renderCatalog();
+      updateCartUI();
+      updateSavedBadge();
     }
 
-    function quickAddItem(categoryName) {
-      const box = document.getElementById('orderItems');
-      const prefix = box.value.trim() ? box.value.trim() + '\n' : '';
-      box.value = `${prefix}- ${categoryName} (الكمية: ...)`;
-      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
-      box.focus();
-    }
+    function populateCategories() {
+      const select = document.getElementById("categorySelect");
+      const current = select.value;
+      const cats = Array.from(new Set(PRODUCTS.map(p => p.category))).sort((a, b) => a.localeCompare(b, "ar"));
 
-    function submitB2BOrder(e) {
-      e.preventDefault();
-      const org = document.getElementById('orgName').value.trim();
-      const loc = document.getElementById('orgLocation').value.trim();
-      const type = document.getElementById('orgType').value;
-      const time = document.getElementById('deliveryTime').value;
-      const items = document.getElementById('orderItems').value.trim();
-
-      const msg =
-        `📦 *طلب تسعيرة توريد جديد — مرصد*\n` +
-        `• *المنشأة:* ${org} (${type})\n` +
-        `• *الموقع:* ${loc}\n` +
-        `• *موعد التوريد:* ${time}\n` +
-        `• *الأصناف المطلوبة:*\n${items}`;
-
-      openWA(msg);
-    }
-
-    // Operator Landed Cost Calculator (First Deal Engine)
-    function toggleOperatorModal() {
-      const modal = document.getElementById('operatorModal');
-      modal.classList.toggle('hidden');
-      modal.classList.toggle('flex');
-    }
-
-    function runDealMath() {
-      const purchase = parseFloat(document.getElementById('calcPurchase').value) || 0;
-      const logistics = parseFloat(document.getElementById('calcLogistics').value) || 0;
-      const fees = parseFloat(document.getElementById('calcFees').value) || 0;
-      const revenue = parseFloat(document.getElementById('calcRevenue').value) || 0;
-
-      const landed = purchase + logistics + fees;
-      const profit = revenue - landed;
-      const margin = revenue > 0 ? (profit / revenue) * 100 : 0;
-
-      document.getElementById('resLanded').textContent = landed.toFixed(2) + ' ريال';
-      document.getElementById('resProfit').textContent = profit.toFixed(2) + ' ريال';
-      document.getElementById('resMargin').textContent = margin.toFixed(1) + '%';
-
-      const decisionEl = document.getElementById('resDecision');
-      if (revenue === 0 || purchase === 0) {
-        decisionEl.textContent = 'أدخل الأرقام لتقييم الصفقة';
-        decisionEl.className = 'mt-2 pt-2 border-t border-slate-200 text-center font-black text-xs py-1.5 rounded-lg bg-slate-200 text-slate-700';
-      } else if (margin >= 12 && profit > 0) {
-        decisionEl.textContent = '🟢 GO — صفقة مربحة وقابلة للتنفيذ (اطلب عربون 25% إذا تجاوزت 1000 ريال)';
-        decisionEl.className = 'mt-2 pt-2 border-t border-slate-200 text-center font-black text-xs py-2 px-2 rounded-lg bg-green-100 text-green-800';
-      } else if (profit > 0) {
-        decisionEl.textContent = '🟡 هامش ضعيف (أقل من 12%) — فاوض المورد أو ارفع السعر';
-        decisionEl.className = 'mt-2 pt-2 border-t border-slate-200 text-center font-black text-xs py-2 px-2 rounded-lg bg-amber-100 text-amber-800';
-      } else {
-        decisionEl.textContent = '🔴 NO-GO — الصفقة خاسرة بعد حساب النقل';
-        decisionEl.className = 'mt-2 pt-2 border-t border-slate-200 text-center font-black text-xs py-2 px-2 rounded-lg bg-red-100 text-red-800';
+      select.innerHTML = '<option value="ALL">جميع الأقسام</option>';
+      for (const c of cats) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        select.appendChild(opt);
+      }
+      if (cats.includes(current)) {
+        select.value = current;
       }
     }
 
-    document.getElementById('callBtn').href = 'tel:' + CONTACT.phone;
-    document.getElementById('year').textContent = new Date().getFullYear();
+    function normalizeArabic(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCatalog() {
+      const q = normalizeArabic(document.getElementById("searchInput").value);
+      const cat = document.getElementById("categorySelect").value;
+      const grid = document.getElementById("catalogGrid");
+      const empty = document.getElementById("emptyState");
+      const countEl = document.getElementById("resultsCount");
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = cat === "ALL" || p.category === cat;
+        const matchQuery = !q ||
+          normalizeArabic(p.name).includes(q) ||
+          normalizeArabic(p.barcode).includes(q) ||
+          normalizeArabic(p.category).includes(q);
+        return matchCat && matchQuery;
+      });
+
+      countEl.textContent = `عدد الأصناف المعروضة: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const safeName = escapeHtml(p.name);
+        const safeCat = escapeHtml(p.category);
+        const safeBarcode = escapeHtml(p.barcode);
+        const safeImg = escapeHtml(p.image);
+
+        return `
+          <article class="product-card bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[4/3] bg-slate-100 flex items-center justify-center overflow-hidden">
+                ${
+                  safeImg
+                    ? `<img src="${safeImg}" alt="${safeName}" loading="lazy" class="w-full h-full object-contain p-3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`
+                    : ""
+                }
+                <div class="${safeImg ? "hidden" : "flex"} w-full h-full items-center justify-center text-slate-300 text-3xl">
+                  <i class="fa-solid fa-box"></i>
+                </div>
+                <span class="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur text-slate-700 border border-slate-200/80 text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  ${safeCat}
+                </span>
+              </div>
+
+              <div class="p-4">
+                <h2 class="font-bold text-slate-900 text-sm leading-6 line-clamp-2 min-h-[3rem]">${safeName}</h2>
+                ${safeBarcode ? `<div class="text-[11px] text-slate-400 mt-1 font-mono">باركود: ${safeBarcode}</div>` : ""}
+
+                <div class="mt-3 flex items-baseline gap-1">
+                  <span class="font-black text-navy text-lg">${Number(p.price).toFixed(2)}</span>
+                  <span class="text-xs font-bold text-slate-500">ر.س</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-1">
+              ${
+                qty === 0
+                  ? `<button
+                      onclick="changeQty('${p.id}', 1)"
+                      class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <i class="fa-solid fa-plus text-xs"></i>
+                      <span>إضافة للطلب</span>
+                    </button>`
+                  : `<div class="flex items-center justify-between bg-slate-100 rounded-xl p-1 border border-slate-200">
+                      <button
+                        onclick="changeQty('${p.id}', -1)"
+                        aria-label="إنقاص الكمية"
+                        class="w-9 h-9 rounded-lg bg-white text-navy font-black shadow-2xs flex items-center justify-center hover:bg-slate-50"
+                      >
+                        <i class="fa-solid fa-minus text-xs"></i>
+                      </button>
+                      <span class="font-black text-navy text-sm">${qty}</span>
+                      <button
+                        onclick="changeQty('${p.id}', 1)"
+                        aria-label="زيادة الكمية"
+                        class="w-9 h-9 rounded-lg bg-navy text-white font-black shadow-2xs flex items-center justify-center hover:bg-slate-800"
+                      >
+                        <i class="fa-solid fa-plus text-xs"></i>
+                      </button>
+                    </div>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function changeQty(productId, delta) {
+      const current = cart[productId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderCatalog();
+      updateCartUI();
+      if (!document.getElementById("cartModal").classList.contains("hidden")) {
+        renderCartModalItems();
+      }
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalAmount = 0;
+      const lines = [];
+
+      for (const [pid, qty] of Object.entries(cart)) {
+        const prod = PRODUCTS.find(x => x.id === pid);
+        if (!prod || qty <= 0) continue;
+        const lineTotal = qty * Number(prod.price);
+        totalQty += qty;
+        totalAmount += lineTotal;
+        lines.push({ prod, qty, lineTotal });
+      }
+
+      return { totalQty, totalAmount, lines };
+    }
+
+    function updateCartUI() {
+      const { totalQty, totalAmount, lines } = getCartSummary();
+      document.getElementById("headerCartBadge").textContent = lines.length;
+      document.getElementById("stickyTotal").textContent = totalAmount.toFixed(2);
+      document.getElementById("stickyItemsCount").textContent = `(${lines.length} صنف / ${totalQty} وحدة)`;
+      document.getElementById("modalTotal").textContent = totalAmount.toFixed(2);
+    }
+
+    function openCartDrawer() {
+      renderCartModalItems();
+      const modal = document.getElementById("cartModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCartDrawer() {
+      const modal = document.getElementById("cartModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderCartModalItems() {
+      const container = document.getElementById("cartItemsContainer");
+      const { lines } = getCartSummary();
+
+      if (lines.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-sm">
+            <i class="fa-solid fa-bag-shopping text-2xl mb-2 block"></i>
+            السلة فارغة حالياً؛ أضف أصنافاً من القائمة للبدء.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lines.map(({ prod, qty, lineTotal }) => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-slate-800 text-xs sm:text-sm truncate">${escapeHtml(prod.name)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              ${Number(prod.price).toFixed(2)} ر.س × ${qty} = <b class="text-navy">${lineTotal.toFixed(2)} ر.س</b>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">-</button>
+            <span class="text-xs font-black w-5 text-center">${qty}</span>
+            <button onclick="changeQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-navy text-white text-xs font-bold flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildOrderMessage() {
+      const { totalQty, totalAmount, lines } = getCartSummary();
+      if (lines.length === 0) {
+        showToast("أضف صنفاً واحداً على الأقل أولاً");
+        return null;
+      }
+
+      const org = document.getElementById("customerOrg").value.trim() || "غير محدد";
+      const area = document.getElementById("customerArea").value.trim() || "غير محدد";
+
+      const itemsText = lines
+        .map((x, i) => `${i + 1}. ${x.prod.name} — الكمية: ${x.qty} (${x.lineTotal.toFixed(2)} ر.س)`)
+        .join("\n");
+
+      return (
+        `طلب توريد — مرصد\n` +
+        `المنشأة: ${org}\n` +
+        `الموقع/الحي: ${area}\n` +
+        `-------------------\n` +
+        `${itemsText}\n` +
+        `-------------------\n` +
+        `إجمالي الوحدات: ${totalQty}\n` +
+        `الإجمالي التقديري: ${totalAmount.toFixed(2)} ر.س`
+      );
+    }
+
+    function loadSavedOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveOrderLocally(text, org, totalAmount) {
+      const orders = loadSavedOrders();
+      orders.unshift({
+        id: String(Date.now()),
+        org,
+        totalAmount: Number(totalAmount).toFixed(2),
+        createdAt: new Date().toLocaleString("ar-SA"),
+        text
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders.slice(0, 50)));
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      document.getElementById("savedOrdersBadge").textContent = String(loadSavedOrders().length);
+    }
+
+    async function copyAndSaveOrder() {
+      const msg = buildOrderMessage();
+      if (!msg) return;
+      const { totalAmount } = getCartSummary();
+      const org = document.getElementById("customerOrg").value.trim() || "غير محدد";
+
+      saveOrderLocally(msg, org, totalAmount);
+
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("تم حفظ الطلب ونسخ نصه");
+      } catch (_) {
+        showToast("تم حفظ الطلب محلياً");
+      }
+    }
+
+    async function shareOrderText() {
+      const msg = buildOrderMessage();
+      if (!msg) return;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: msg });
+          return;
+        } catch (_) {}
+      }
+
+      if (OPERATOR_WHATSAPP) {
+        window.location.href = `https://wa.me/${OPERATOR_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("تم نسخ نص الطلب للمشاركة");
+      } catch (_) {
+        showToast("تعذر فتح المشاركة");
+      }
+    }
+
+    function openSavedOrdersModal() {
+      renderSavedOrders();
+      const modal = document.getElementById("savedOrdersModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSavedOrdersModal() {
+      const modal = document.getElementById("savedOrdersModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderSavedOrders() {
+      const container = document.getElementById("savedOrdersList");
+      const orders = loadSavedOrders();
+
+      if (orders.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">لا توجد طلبات محفوظة بعد.</div>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <b class="text-navy">${escapeHtml(o.org)}</b>
+            <span class="text-slate-400">${escapeHtml(o.createdAt)}</span>
+          </div>
+          <pre class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans bg-white p-2.5 rounded-lg border border-slate-100">${escapeHtml(o.text)}</pre>
+          <div class="flex justify-between items-center text-xs pt-1">
+            <span class="font-bold text-slate-600">الإجمالي: ${escapeHtml(o.totalAmount)} ر.س</span>
+            <button onclick="copySpecificText('${o.id}')" class="text-brand font-bold hover:underline">نسخ النص</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function copySpecificText(orderId) {
+      const found = loadSavedOrders().find(x => x.id === orderId);
+      if (!found) return;
+      try {
+        await navigator.clipboard.writeText(found.text);
+        showToast("تم نسخ نص الطلب المحفوظ");
+      } catch (_) {
+        showToast("تعذر النسخ");
+      }
+    }
+
+    function clearSavedOrders() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateSavedBadge();
+      renderSavedOrders();
+      showToast("تم مسح الطلبات المحفوظة");
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("categorySelect").value = "ALL";
+      renderCatalog();
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    initProducts();
   </script>
 </body>
 </html>
