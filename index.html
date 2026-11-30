@@ -22,10 +22,7 @@
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -55,11 +52,7 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-badge {
       width: 40px;
@@ -72,24 +65,10 @@
       font-size: 18px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
+    .brand p { margin: 0; font-size: 12px; opacity: 0.92; }
 
-    .brand p {
-      margin: 0;
-      font-size: 12px;
-      opacity: 0.92;
-    }
-
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .stats-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .pill {
       background: rgba(255, 255, 255, 0.16);
@@ -111,11 +90,7 @@
       cursor: pointer;
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
 
     .controls {
       background: var(--surface);
@@ -129,9 +104,7 @@
       margin-bottom: 12px;
     }
 
-    input, select, button {
-      font-family: inherit;
-    }
+    input, select, button { font-family: inherit; }
 
     .input, .select {
       width: 100%;
@@ -152,21 +125,9 @@
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
 
     .progress-wrap {
       height: 5px;
@@ -215,21 +176,10 @@
       display: none;
     }
 
-    .alert-box h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-    }
+    .alert-box h3 { margin: 0 0 6px; font-size: 16px; }
+    .alert-box p { margin: 0 0 12px; font-size: 13.5px; }
 
-    .alert-box p {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 
     .card {
       background: var(--surface);
@@ -253,33 +203,11 @@
       cursor: pointer;
     }
 
-    .card-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .card-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .no-img { color: var(--muted); font-size: 12px; text-align: center; }
 
-    .no-img {
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .meta-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); }
 
     .title {
       margin: 0;
@@ -292,46 +220,24 @@
       overflow: hidden;
     }
 
-    .barcode {
-      font-size: 11.5px;
-      color: var(--muted);
-      direction: ltr;
-      text-align: right;
-    }
-
-    .price {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-top: auto;
-    }
-
-    .card-actions {
-      padding: 0 12px 12px;
-      display: flex;
-      gap: 8px;
-    }
-
-    .card-actions .btn {
-      flex: 1;
-      padding: 8px 10px;
-      font-size: 12.5px;
-    }
+    .barcode { font-size: 11.5px; color: var(--muted); direction: ltr; text-align: right; }
+    .price { font-size: 16px; font-weight: 800; color: var(--primary-dark); margin-top: auto; }
+    .card-actions { padding: 0 12px 12px; display: flex; gap: 8px; }
+    .card-actions .btn { flex: 1; padding: 8px 10px; font-size: 12.5px; }
 
     .empty-state {
       grid-column: 1 / -1;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
       text-align: center;
       color: var(--muted);
     }
 
-    .load-more-wrap {
-      text-align: center;
-      margin: 22px 0 36px;
-    }
+    .suggestions-wrap { grid-column: 1 / -1; margin-top: 8px; }
+    .suggestions-title { font-size: 15px; font-weight: 800; color: var(--text); margin: 0 0 12px; text-align: right; }
+    .load-more-wrap { text-align: center; margin: 22px 0 36px; }
 
     .backdrop {
       position: fixed;
@@ -344,9 +250,7 @@
       padding: 14px;
     }
 
-    .backdrop.open {
-      display: flex;
-    }
+    .backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
@@ -368,10 +272,7 @@
       margin-bottom: 14px;
     }
 
-    .modal-head h2 {
-      margin: 0;
-      font-size: 17px;
-    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
 
     .close-x {
       background: var(--surface-soft);
@@ -391,11 +292,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
 
     .qty-box button {
       width: 28px;
@@ -415,12 +312,7 @@
       object-fit: cover;
     }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
 
     .detail-grid img {
       width: 100%;
@@ -471,35 +363,22 @@
 
   <main class="container">
     <section class="controls">
-      <input
-        id="searchInput"
-        class="input"
-        type="search"
-        placeholder="ابحث باسم المنتج أو الباركود أو العلامة..."
-      />
-      <select id="categorySelect" class="select">
-        <option value="">كل الأقسام</option>
-      </select>
-      <select id="brandSelect" class="select">
-        <option value="">كل العلامات</option>
-      </select>
+      <input id="searchInput" class="input" type="search" placeholder="ابحث باسم المنتج أو الباركود أو العلامة..." />
+      <select id="categorySelect" class="select"><option value="">كل الأقسام</option></select>
+      <select id="brandSelect" class="select"><option value="">كل العلامات</option></select>
       <div style="display:flex; gap:8px;">
         <button id="scanBtn" class="btn btn-soft" type="button" style="flex:1;">ماسح الباركود</button>
         <button id="resetBtn" class="btn btn-soft" type="button">إعادة ضبط</button>
       </div>
     </section>
 
-    <div class="progress-wrap" id="progressWrap">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
+    <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
 
     <div class="status-line">
       <div id="statusText">جاري الاتصال بالكتالوج...</div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="source-tag" id="sourceBadge">المصدر: Supabase</span>
-        <button id="fallbackCsvBtn" class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;">
-          تحميل من CSV
-        </button>
+        <button id="fallbackCsvBtn" class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;">تحميل من CSV</button>
       </div>
     </div>
 
@@ -513,10 +392,7 @@
     </div>
 
     <section id="productsGrid" class="grid"></section>
-
-    <div class="load-more-wrap">
-      <button id="loadMoreBtn" class="btn btn-soft" type="button" style="display:none;">عرض المزيد</button>
-    </div>
+    <div class="load-more-wrap"><button id="loadMoreBtn" class="btn btn-soft" type="button" style="display:none;">عرض المزيد</button></div>
   </main>
 
   <div id="cartModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
@@ -553,9 +429,7 @@
         <button class="close-x" data-close="scannerModal" type="button">إغلاق</button>
       </div>
       <video id="scannerVideo" playsinline muted></video>
-      <p id="scannerStatus" style="font-size:13px; color:var(--muted); margin:10px 0 0;">
-        وجّه الكاميرا نحو باركود المنتج الرقمي (يتجاهل روابط QR تلقائيًا).
-      </p>
+      <p id="scannerStatus" style="font-size:13px; color:var(--muted); margin:10px 0 0;">وجّه الكاميرا نحو باركود المنتج؛ سيظهر المنتج مع صورته لتأكيد الإضافة أو الإلغاء.</p>
     </div>
   </div>
 
@@ -572,10 +446,9 @@
       cartStorageKey: "marsad_order_cart_v1"
     };
 
-    const supabaseClient =
-      window.supabase && typeof window.supabase.createClient === "function"
-        ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey)
-        : null;
+    const supabaseClient = window.supabase && typeof window.supabase.createClient === "function"
+      ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey)
+      : null;
 
     const state = {
       allProducts: [],
@@ -585,6 +458,7 @@
       source: "Supabase",
       scannerStream: null,
       scannerRaf: null,
+      audioCtx: null,
       loadToken: 0
     };
 
@@ -625,44 +499,51 @@
 
     function get(row, ...keys) {
       for (const k of keys) {
-        if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
-          return row[k];
-        }
+        if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") return row[k];
       }
       return "";
     }
 
     function normalizeText(str) {
-      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
-      const easternDigits = "۰۱۲۳۴۵۶۷۸۹";
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩", easternDigits = "۰۱۲۳۴۵۶۷۸۹";
       let out = String(str || "").toLowerCase();
-
       for (let i = 0; i < 10; i++) {
-        out = out.split(arabicDigits[i]).join(String(i));
-        out = out.split(easternDigits[i]).join(String(i));
+        out = out.split(arabicDigits[i]).join(String(i)).split(easternDigits[i]).join(String(i));
       }
-
-      return out
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/[\u064B-\u065F]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+      return out.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[\u064B-\u065F]/g, "").replace(/\s+/g, " ").trim();
     }
+
+    function digitsOnly(str) { return normalizeText(str).replace(/\D/g, ""); }
 
     function isUrlLike(val) {
       const s = String(val || "").trim().toLowerCase();
       return s.startsWith("http://") || s.startsWith("https://") || s.includes("onelink.to") || s.startsWith("www.");
     }
 
+    function playSoftBeep() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+        if (state.audioCtx.state === "suspended") state.audioCtx.resume().catch(() => {});
+        const ctx = state.audioCtx, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(920, ctx.currentTime);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.08);
+      } catch (_) {}
+    }
+
     function showToast(msg) {
       els.toast.textContent = msg;
       els.toast.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
-        els.toast.style.display = "none";
-      }, 2200);
+      showToast._t = setTimeout(() => { els.toast.style.display = "none"; }, 2200);
     }
 
     function setProgress(pct, active = true) {
@@ -675,15 +556,11 @@
         const raw = localStorage.getItem(CFG.cartStorageKey);
         const parsed = raw ? JSON.parse(raw) : {};
         return parsed && typeof parsed === "object" ? parsed : {};
-      } catch (_) {
-        return {};
-      }
+      } catch (_) { return {}; }
     }
 
     function saveCart() {
-      try {
-        localStorage.setItem(CFG.cartStorageKey, JSON.stringify(state.cart));
-      } catch (_) {}
+      try { localStorage.setItem(CFG.cartStorageKey, JSON.stringify(state.cart)); } catch (_) {}
       updateCartBadge();
     }
 
@@ -704,20 +581,7 @@
         const priceNum = parseFloat(String(get(r, "price", "sale_price", "current_price") || "0").replace(/[^\d.]/g, ""));
         const price = Number.isFinite(priceNum) ? priceNum : 0;
         const createdAt = String(get(r, "created_at", "updated_at") || "").trim();
-
-        return {
-          key,
-          id: get(r, "id") || i,
-          product_id: String(get(r, "product_id") || key),
-          name,
-          brand,
-          category,
-          barcode,
-          image,
-          price,
-          created_at: createdAt,
-          _search: normalizeText(`${name} ${brand} ${category} ${barcode} ${key}`)
-        };
+        return { key, id: get(r, "id") || i, product_id: String(get(r, "product_id") || key), name, brand, category, barcode, _barcodeDigits: digitsOnly(barcode), image, price, created_at: createdAt, _search: normalizeText(`${name} ${brand} ${category} ${barcode} ${key}`) };
       });
     }
 
@@ -727,108 +591,56 @@
       updateLastCatalogDate(items);
       populateFilters(items);
       applyFilters(false, isFinal);
-      if (isFinal) {
-        checkHashProduct();
-      }
+      if (isFinal) checkHashProduct();
     }
 
     async function fetchSupabaseStreaming(token) {
-      if (!supabaseClient) {
-        throw new Error("مكتبة Supabase غير متاحة في المتصفح.");
-      }
-
-      let all = [];
-      let from = 0;
+      if (!supabaseClient) throw new Error("مكتبة Supabase غير متاحة في المتصفح.");
+      let all = [], from = 0;
       setProgress(12, true);
-
       while (true) {
         if (token !== state.loadToken) return null;
         const to = from + CFG.batchSize - 1;
-        const { data, error } = await supabaseClient
-          .from(CFG.table)
-          .select("*")
-          .order("id", { ascending: true })
-          .range(from, to);
-
-        if (error) {
-          throw new Error(error.message || "خطأ في الاتصال بقاعدة البيانات");
-        }
-
+        const { data, error } = await supabaseClient.from(CFG.table).select("*").order("id", { ascending: true }).range(from, to);
+        if (error) throw new Error(error.message || "خطأ في الاتصال بقاعدة البيانات");
         const chunk = Array.isArray(data) ? data : [];
         all = all.concat(normalizeRows(chunk, from));
         const hasMore = chunk.length === CFG.batchSize;
-
         setProgress(hasMore ? Math.min(90, 15 + (all.length / 11357) * 75) : 100, hasMore);
-        els.statusText.textContent = hasMore
-          ? `تم تحميل ${all.length.toLocaleString("en-US")} منتج — جاري استكمال الباقي...`
-          : `جاهز — تم تحميل ${all.length.toLocaleString("en-US")} منتج من Supabase`;
-
+        els.statusText.textContent = hasMore ? `تم تحميل ${all.length.toLocaleString("en-US")} منتج — جاري استكمال الباقي...` : `جاهز — تم تحميل ${all.length.toLocaleString("en-US")} منتج من Supabase`;
         syncCatalogUI(all, !hasMore);
-
         if (!hasMore) break;
         from += CFG.batchSize;
       }
-
       return all;
     }
 
     function parseCSV(text) {
       const rows = [];
-      let row = [];
-      let val = "";
-      let inQuotes = false;
-
+      let row = [], val = "", inQuotes = false;
       for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-
+        const ch = text[i], next = text[i + 1];
         if (inQuotes) {
-          if (ch === '"' && next === '"') {
-            val += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
-          } else {
-            val += ch;
-          }
+          if (ch === '"' && next === '"') { val += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else val += ch;
         } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === ",") {
-            row.push(val);
-            val = "";
-          } else if (ch === "\r" && next === "\n") {
-            row.push(val);
-            rows.push(row);
-            row = [];
-            val = "";
-            i++;
-          } else if (ch === "\n" || ch === "\r") {
-            row.push(val);
-            rows.push(row);
-            row = [];
-            val = "";
-          } else {
-            val += ch;
-          }
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(val); val = ""; }
+          else if (ch === "\r" && next === "\n") { row.push(val); rows.push(row); row = []; val = ""; i++; }
+          else if (ch === "\n" || ch === "\r") { row.push(val); rows.push(row); row = []; val = ""; }
+          else val += ch;
         }
       }
-      if (val.length > 0 || row.length > 0) {
-        row.push(val);
-        rows.push(row);
-      }
-
+      if (val.length > 0 || row.length > 0) { row.push(val); rows.push(row); }
       if (!rows.length) return [];
       const headers = rows[0].map(h => String(h || "").trim().replace(/^\uFEFF/, ""));
       const objects = [];
-
       for (let r = 1; r < rows.length; r++) {
         const cols = rows[r];
         if (!cols || cols.every(c => String(c || "").trim() === "")) continue;
         const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = cols[idx] !== undefined ? cols[idx] : "";
-        });
+        headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ""; });
         objects.push(obj);
       }
       return normalizeRows(objects, 0);
@@ -837,9 +649,7 @@
     async function fetchFromCSV() {
       setProgress(45, true);
       const res = await fetch(`${CFG.csvFallbackFile}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`تعذّر قراءة ملف CSV (${res.status})`);
-      }
+      if (!res.ok) throw new Error(`تعذّر قراءة ملف CSV (${res.status})`);
       const csvText = await res.text();
       setProgress(100, false);
       return parseCSV(csvText);
@@ -847,16 +657,10 @@
 
     function updateLastCatalogDate(items) {
       let latest = "";
-      for (const item of items) {
-        if (item.created_at && item.created_at > latest) {
-          latest = item.created_at;
-        }
-      }
+      for (const item of items) { if (item.created_at && item.created_at > latest) latest = item.created_at; }
       if (latest) {
         const d = new Date(latest);
-        const formatted = Number.isNaN(d.getTime())
-          ? latest
-          : d.toLocaleDateString("ar-SA", { year: "numeric", month: "short", day: "numeric" });
+        const formatted = Number.isNaN(d.getTime()) ? latest : d.toLocaleDateString("ar-SA", { year: "numeric", month: "short", day: "numeric" });
         els.lastUpdatePill.textContent = `آخر تحديث للكتالوج: ${formatted}`;
       } else {
         els.lastUpdatePill.textContent = "آخر تحديث للكتالوج: غير محدد";
@@ -864,220 +668,121 @@
     }
 
     function populateFilters(items) {
-      const prevCat = els.categorySelect.value;
-      const prevBrand = els.brandSelect.value;
-
-      const categories = Array.from(new Set(items.map(x => x.category).filter(Boolean))).sort((a, b) =>
-        a.localeCompare(b, "ar")
-      );
-      const brands = Array.from(new Set(items.map(x => x.brand).filter(Boolean))).sort((a, b) =>
-        a.localeCompare(b, "ar")
-      );
-
-      els.categorySelect.innerHTML = `<option value="">كل الأقسام (${categories.length})</option>`;
-      for (const c of categories) {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        els.categorySelect.appendChild(opt);
-      }
-
-      els.brandSelect.innerHTML = `<option value="">كل العلامات (${brands.length})</option>`;
-      for (const b of brands) {
-        const opt = document.createElement("option");
-        opt.value = b;
-        opt.textContent = b;
-        els.brandSelect.appendChild(opt);
-      }
-
+      const prevCat = els.categorySelect.value, prevBrand = els.brandSelect.value;
+      const categories = Array.from(new Set(items.map(x => x.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "ar"));
+      const brands = Array.from(new Set(items.map(x => x.brand).filter(Boolean))).sort((a, b) => a.localeCompare(b, "ar"));
+      els.categorySelect.innerHTML = `<option value="">كل الأقسام (${categories.length})</option>` + categories.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("");
+      els.brandSelect.innerHTML = `<option value="">كل العلامات (${brands.length})</option>` + brands.map(b => `<option value="${escapeAttr(b)}">${escapeHtml(b)}</option>`).join("");
       if (categories.includes(prevCat)) els.categorySelect.value = prevCat;
       if (brands.includes(prevBrand)) els.brandSelect.value = prevBrand;
     }
 
     function applyFilters(resetVisible = true, showEmptyHint = true) {
-      const qNorm = normalizeText(els.searchInput.value);
+      const qNorm = normalizeText(els.searchInput.value), qDigits = digitsOnly(els.searchInput.value);
       const tokens = qNorm ? qNorm.split(" ").filter(Boolean) : [];
-      const cat = els.categorySelect.value;
-      const brand = els.brandSelect.value;
-
+      const cat = els.categorySelect.value, brand = els.brandSelect.value;
       state.filtered = state.allProducts.filter(item => {
         if (cat && item.category !== cat) return false;
         if (brand && item.brand !== brand) return false;
-        if (tokens.length) {
-          return tokens.every(t => item._search.includes(t));
-        }
+        if (qDigits && qDigits.length >= 6 && item._barcodeDigits === qDigits) return true;
+        if (tokens.length) return tokens.every(t => item._search.includes(t));
         return true;
       });
-
-      if (resetVisible) {
-        state.visibleCount = CFG.pageSize;
-      }
+      if (resetVisible) state.visibleCount = CFG.pageSize;
       renderGrid(showEmptyHint);
     }
 
-    function searchAllScopesReset() {
-      els.categorySelect.value = "";
-      els.brandSelect.value = "";
-      applyFilters(true, true);
+    function getSuggestedProducts(queryText, limit = 8) {
+      const qNorm = normalizeText(queryText), qDigits = digitsOnly(queryText);
+      const tokens = qNorm ? qNorm.split(" ").filter(t => t.length >= 2) : [];
+      if (!state.allProducts.length) return [];
+      let scored = state.allProducts.map(item => {
+        let score = 0;
+        if (qDigits && item._barcodeDigits) {
+          if (item._barcodeDigits.startsWith(qDigits.slice(0, 6))) score += 4;
+          if (item._barcodeDigits.endsWith(qDigits.slice(-4))) score += 3;
+        }
+        for (const tok of tokens) {
+          if (normalizeText(item.name).includes(tok)) score += 3;
+          if (normalizeText(item.brand).includes(tok)) score += 2;
+          if (normalizeText(item.category).includes(tok)) score += 1;
+        }
+        return { item, score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+      if (scored.length) return scored.slice(0, limit).map(x => x.item);
+      return els.categorySelect.value ? state.allProducts.filter(p => p.category === els.categorySelect.value).slice(0, limit) : state.allProducts.slice(0, limit);
     }
+
+    function buildProductCardHtml(item) {
+      const inCart = state.cart[item.key] ? state.cart[item.key].qty : 0;
+      const imgHtml = item.image ? `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="no-img" style="display:none;">لا توجد صورة</span>` : `<span class="no-img">لا توجد صورة</span>`;
+      return `<article class="card"><div><div class="card-img-wrap" onclick="openDetail('${escapeJs(item.key)}')">${imgHtml}</div><div class="card-body"><div class="meta-row"><span>${escapeHtml(item.category)}</span><span>${escapeHtml(item.brand)}</span></div><h3 class="title" onclick="openDetail('${escapeJs(item.key)}')">${escapeHtml(item.name)}</h3>${item.barcode ? `<div class="barcode">${escapeHtml(item.barcode)}</div>` : ""}<div class="price">${item.price.toFixed(2)} ر.س</div></div></div><div class="card-actions"><button class="btn btn-primary" type="button" onclick="addToCart('${escapeJs(item.key)}')">${inCart > 0 ? `في القائمة (${inCart})` : "إضافة للطلب"}</button><button class="btn btn-soft" type="button" onclick="shareProduct('${escapeJs(item.key)}')">مشاركة</button></div></article>`;
+    }
+
+    function searchAllScopesReset() { els.categorySelect.value = ""; els.brandSelect.value = ""; applyFilters(true, true); }
 
     function renderGrid(showEmptyHint = true) {
       const slice = state.filtered.slice(0, state.visibleCount);
       const hasActiveFilters = Boolean(els.searchInput.value.trim() || els.categorySelect.value || els.brandSelect.value);
-
-      if (state.allProducts.length > 0 && hasActiveFilters) {
-        els.statusText.textContent = `عرض ${slice.length.toLocaleString("en-US")} من أصل ${state.filtered.length.toLocaleString("en-US")} منتج مطابق`;
-      }
-
+      if (state.allProducts.length > 0 && hasActiveFilters) els.statusText.textContent = `عرض ${slice.length.toLocaleString("en-US")} من أصل ${state.filtered.length.toLocaleString("en-US")} منتج مطابق`;
       if (!slice.length) {
-        if (!state.allProducts.length && !showEmptyHint) {
-          els.productsGrid.innerHTML = "";
-          els.loadMoreBtn.style.display = "none";
-          return;
-        }
-
-        const hasScopeFilter = Boolean(els.categorySelect.value || els.brandSelect.value);
-        els.productsGrid.innerHTML = `
-          <div class="empty-state">
-            <div style="margin-bottom:10px;">لا توجد منتجات مطابقة لبحثك الحالي.</div>
-            ${
-              hasScopeFilter && els.searchInput.value.trim()
-                ? `<button class="btn btn-primary" type="button" onclick="searchAllScopesReset()">بحث عن "${escapeHtml(els.searchInput.value.trim())}" في كل الأقسام</button>`
-                : `<button class="btn btn-soft" type="button" onclick="document.getElementById('resetBtn').click()">إعادة ضبط الفلاتر</button>`
-            }
-          </div>
-        `;
+        if (!state.allProducts.length && !showEmptyHint) { els.productsGrid.innerHTML = ""; els.loadMoreBtn.style.display = "none"; return; }
+        const qRaw = els.searchInput.value.trim(), hasScopeFilter = Boolean(els.categorySelect.value || els.brandSelect.value);
+        const suggestions = state.allProducts.length ? getSuggestedProducts(qRaw, 8) : [];
+        els.productsGrid.innerHTML = `<div class="empty-state"><div style="margin-bottom:10px; font-weight:700; color:var(--text);">لا توجد منتجات مطابقة لبحثك الحالي.</div><div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">${hasScopeFilter && qRaw ? `<button class="btn btn-primary" type="button" onclick="searchAllScopesReset()">بحث عن "${escapeHtml(qRaw)}" في كل الأقسام</button>` : ""}<button class="btn btn-soft" type="button" onclick="document.getElementById('resetBtn').click()">إعادة ضبط الفلاتر</button></div></div>${suggestions.length ? `<div class="suggestions-wrap"><h3 class="suggestions-title">منتجات مقترحة قد تهمك</h3><div class="grid">${suggestions.map(buildProductCardHtml).join("")}</div></div>` : ""}`;
         els.loadMoreBtn.style.display = "none";
         return;
       }
-
-      els.productsGrid.innerHTML = slice
-        .map(item => {
-          const inCart = state.cart[item.key] ? state.cart[item.key].qty : 0;
-          const imgHtml = item.image
-            ? `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="no-img" style="display:none;">لا توجد صورة</span>`
-            : `<span class="no-img">لا توجد صورة</span>`;
-
-          return `
-            <article class="card">
-              <div>
-                <div class="card-img-wrap" onclick="openDetail('${escapeJs(item.key)}')">
-                  ${imgHtml}
-                </div>
-                <div class="card-body">
-                  <div class="meta-row">
-                    <span>${escapeHtml(item.category)}</span>
-                    <span>${escapeHtml(item.brand)}</span>
-                  </div>
-                  <h3 class="title" onclick="openDetail('${escapeJs(item.key)}')">${escapeHtml(item.name)}</h3>
-                  ${item.barcode ? `<div class="barcode">${escapeHtml(item.barcode)}</div>` : ""}
-                  <div class="price">${item.price.toFixed(2)} ر.س</div>
-                </div>
-              </div>
-              <div class="card-actions">
-                <button class="btn btn-primary" type="button" onclick="addToCart('${escapeJs(item.key)}')">
-                  ${inCart > 0 ? `في القائمة (${inCart})` : "إضافة للطلب"}
-                </button>
-                <button class="btn btn-soft" type="button" onclick="shareProduct('${escapeJs(item.key)}')">مشاركة</button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
+      els.productsGrid.innerHTML = slice.map(buildProductCardHtml).join("");
       els.loadMoreBtn.style.display = state.filtered.length > state.visibleCount ? "inline-block" : "none";
     }
 
     function addToCart(key) {
       const prod = state.allProducts.find(p => p.key === key);
       if (!prod) return;
-
-      if (!state.cart[key]) {
-        state.cart[key] = {
-          key: prod.key,
-          product_id: prod.product_id,
-          name: prod.name,
-          barcode: prod.barcode,
-          price: prod.price,
-          qty: 0
-        };
-      }
+      if (!state.cart[key]) state.cart[key] = { key: prod.key, product_id: prod.product_id, name: prod.name, barcode: prod.barcode, price: prod.price, qty: 0 };
       state.cart[key].qty += 1;
       saveCart();
-      renderGrid();
+      renderGrid(true);
       showToast(`تمت إضافة: ${prod.name}`);
     }
 
     function changeQty(key, delta) {
       if (!state.cart[key]) return;
       state.cart[key].qty += delta;
-      if (state.cart[key].qty <= 0) {
-        delete state.cart[key];
-      }
+      if (state.cart[key].qty <= 0) delete state.cart[key];
       saveCart();
       renderCartModal();
-      renderGrid();
+      renderGrid(true);
     }
 
     function renderCartModal() {
       const entries = Object.values(state.cart);
-      if (!entries.length) {
-        els.cartItems.innerHTML = `<p style="color:var(--muted); text-align:center; padding:16px 0;">قائمة الطلب فارغة حالياً.</p>`;
-        els.cartTotal.textContent = "0.00";
-        return;
-      }
-
+      if (!entries.length) { els.cartItems.innerHTML = `<p style="color:var(--muted); text-align:center; padding:16px 0;">قائمة الطلب فارغة حالياً.</p>`; els.cartTotal.textContent = "0.00"; return; }
       let total = 0;
-      els.cartItems.innerHTML = entries
-        .map(item => {
-          const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
-          total += lineTotal;
-          return `
-            <div class="cart-item">
-              <div style="flex:1;">
-                <div style="font-weight:700; font-size:14px;">${escapeHtml(item.name)}</div>
-                <div style="font-size:12px; color:var(--muted);">
-                  ${Number(item.price || 0).toFixed(2)} ر.س × ${item.qty} = <strong>${lineTotal.toFixed(2)} ر.س</strong>
-                </div>
-              </div>
-              <div class="qty-box">
-                <button type="button" onclick="changeQty('${escapeJs(item.key)}', -1)">-</button>
-                <span>${item.qty}</span>
-                <button type="button" onclick="changeQty('${escapeJs(item.key)}', 1)">+</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
+      els.cartItems.innerHTML = entries.map(item => {
+        const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+        total += lineTotal;
+        return `<div class="cart-item"><div style="flex:1;"><div style="font-weight:700; font-size:14px;">${escapeHtml(item.name)}</div><div style="font-size:12px; color:var(--muted);">${Number(item.price || 0).toFixed(2)} ر.س × ${item.qty} = <strong>${lineTotal.toFixed(2)} ر.س</strong></div></div><div class="qty-box"><button type="button" onclick="changeQty('${escapeJs(item.key)}', -1)">-</button><span>${item.qty}</span><button type="button" onclick="changeQty('${escapeJs(item.key)}', 1)">+</button></div></div>`;
+      }).join("");
       els.cartTotal.textContent = total.toFixed(2);
     }
 
-    function openDetail(key) {
+    function openDetail(key, confirmPrompt = false) {
       const prod = state.allProducts.find(p => p.key === key);
       if (!prod) return;
-
       const shareUrl = `${window.location.origin}${window.location.pathname}#p=${encodeURIComponent(prod.key)}`;
-      els.detailTitle.textContent = prod.name;
-      els.detailBody.innerHTML = `
-        <div class="detail-grid">
-          <div>
-            ${prod.image ? `<img src="${escapeAttr(prod.image)}" alt="${escapeAttr(prod.name)}" />` : `<div class="no-img">لا توجد صورة</div>`}
-          </div>
-          <div>
-            <p style="margin:0 0 8px;"><strong>القسم:</strong> ${escapeHtml(prod.category)}</p>
-            <p style="margin:0 0 8px;"><strong>العلامة:</strong> ${escapeHtml(prod.brand || "غير محدد")}</p>
-            <p style="margin:0 0 8px;"><strong>الباركود:</strong> <span dir="ltr">${escapeHtml(prod.barcode || "غير متوفر")}</span></p>
-            <p style="margin:0 0 8px;"><strong>رقم المنتج:</strong> <span dir="ltr">${escapeHtml(prod.product_id)}</span></p>
-            <p style="margin:0 0 14px; font-size:18px; font-weight:800; color:var(--primary-dark);">${prod.price.toFixed(2)} ر.س</p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-primary" type="button" onclick="addToCart('${escapeJs(prod.key)}'); renderCartModal();">إضافة لقائمة الطلب</button>
-              <button class="btn btn-soft" type="button" onclick="copyText('${escapeJs(shareUrl)}', 'تم نسخ رابط المنتج')">نسخ الرابط</button>
-            </div>
-          </div>
-        </div>
-      `;
+      els.detailTitle.textContent = confirmPrompt ? `تأكيد إضافة المنتج: ${prod.name}` : prod.name;
+      els.detailBody.innerHTML = `<div class="detail-grid"><div>${prod.image ? `<img src="${escapeAttr(prod.image)}" alt="${escapeAttr(prod.name)}" />` : `<div class="no-img">لا توجد صورة</div>`}</div><div>${confirmPrompt ? `<p style="margin:0 0 10px; padding:8px 10px; border-radius:10px; background:var(--surface-soft); font-size:13px; font-weight:700;">هل تريد إضافة هذا المنتج إلى قائمة الطلب؟</p>` : ""}<p style="margin:0 0 8px;"><strong>القسم:</strong> ${escapeHtml(prod.category)}</p><p style="margin:0 0 8px;"><strong>العلامة:</strong> ${escapeHtml(prod.brand || "غير محدد")}</p><p style="margin:0 0 8px;"><strong>الباركود:</strong> <span dir="ltr">${escapeHtml(prod.barcode || "غير متوفر")}</span></p><p style="margin:0 0 8px;"><strong>رقم المنتج:</strong> <span dir="ltr">${escapeHtml(prod.product_id)}</span></p><p style="margin:0 0 14px; font-size:18px; font-weight:800; color:var(--primary-dark);">${prod.price.toFixed(2)} ر.س</p><div style="display:flex; flex-wrap:wrap; gap:8px;"><button class="btn btn-primary" type="button" onclick="addToCart('${escapeJs(prod.key)}'); document.getElementById('detailModal').classList.remove('open');">إضافة لقائمة الطلب</button>${confirmPrompt ? `<button class="btn btn-soft" type="button" onclick="document.getElementById('detailModal').classList.remove('open');">إلغاء الإضافة</button>` : `<button class="btn btn-soft" type="button" onclick="copyText('${escapeJs(shareUrl)}', 'تم نسخ رابط المنتج')">نسخ الرابط</button>`}</div></div></div>`;
       window.location.hash = `p=${encodeURIComponent(prod.key)}`;
+      els.detailModal.classList.add("open");
+    }
+
+    function openUnmatchedBarcodeModal(code) {
+      const nearItems = getSuggestedProducts(code, 3);
+      const nearHtml = nearItems.length ? `<div style="margin-top:12px;"><div style="font-size:13px; font-weight:700; margin-bottom:8px;">منتجات قريبة مقترحة:</div>${nearItems.map(p => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; border:1px solid var(--border); border-radius:10px; margin-bottom:8px;"><span style="font-size:13px; font-weight:700;">${escapeHtml(p.name)} — ${p.price.toFixed(2)} ر.س</span><button class="btn btn-soft" style="padding:6px 10px; font-size:12px;" type="button" onclick="openDetail('${escapeJs(p.key)}', true)">معاينة</button></div>`).join("")}</div>` : "";
+      els.detailTitle.textContent = "لم يتم العثور على باركود مطابق";
+      els.detailBody.innerHTML = `<div style="padding:4px 0;"><p style="margin:0 0 10px;">تم التقاط الباركود <strong dir="ltr">${escapeHtml(code)}</strong>، ولم يظهر تطابق مباشر له في الكتالوج.</p><div style="display:flex; flex-wrap:wrap; gap:8px;"><button class="btn btn-primary" type="button" onclick="document.getElementById('detailModal').classList.remove('open'); document.getElementById('scanBtn').click();">إعادة المسح</button><button class="btn btn-soft" type="button" onclick="document.getElementById('detailModal').classList.remove('open');">إغلاق</button></div>${nearHtml}</div>`;
       els.detailModal.classList.add("open");
     }
 
@@ -1085,19 +790,13 @@
       const prod = state.allProducts.find(p => p.key === key);
       if (!prod) return;
       const url = `${window.location.origin}${window.location.pathname}#p=${encodeURIComponent(prod.key)}`;
-      if (navigator.share) {
-        navigator.share({ title: prod.name, url }).catch(() => copyText(url, "تم نسخ رابط المنتج"));
-      } else {
-        copyText(url, "تم نسخ رابط المنتج");
-      }
+      if (navigator.share) navigator.share({ title: prod.name, url }).catch(() => copyText(url, "تم نسخ رابط المنتج"));
+      else copyText(url, "تم نسخ رابط المنتج");
     }
 
     function copyText(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      else fallbackCopy(text, successMsg);
     }
 
     function fallbackCopy(text, successMsg) {
@@ -1107,27 +806,32 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(successMsg);
-      } catch (_) {
-        showToast("تعذّر النسخ تلقائيًا");
-      }
+      try { document.execCommand("copy"); showToast(successMsg); } catch (_) { showToast("تعذّر النسخ تلقائيًا"); }
       document.body.removeChild(ta);
     }
 
     function createBarcodeDetector() {
       if (typeof window.BarcodeDetector !== "function") return null;
       const preferredFormats = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf"];
-      try {
-        return new window.BarcodeDetector({ formats: preferredFormats });
-      } catch (_) {
-        try {
-          return new window.BarcodeDetector();
-        } catch (__) {
-          return null;
-        }
-      }
+      try { return new window.BarcodeDetector({ formats: preferredFormats }); }
+      catch (_) { try { return new window.BarcodeDetector(); } catch (__) { return null; } }
+    }
+
+    function handleCapturedBarcode(rawCode) {
+      const cleaned = String(rawCode || "").trim();
+      if (!cleaned || isUrlLike(cleaned)) return false;
+      const onlyNums = digitsOnly(cleaned), queryCode = onlyNums.length >= 6 ? onlyNums : cleaned;
+      playSoftBeep();
+      els.categorySelect.value = "";
+      els.brandSelect.value = "";
+      els.searchInput.value = queryCode;
+      applyFilters(true, true);
+      stopScanner();
+      els.scannerModal.classList.remove("open");
+      const matched = state.allProducts.find(p => p._barcodeDigits && queryCode && p._barcodeDigits === queryCode) || (state.filtered.length === 1 ? state.filtered[0] : null);
+      if (matched) openDetail(matched.key, true);
+      else openUnmatchedBarcodeModal(queryCode);
+      return true;
     }
 
     async function startScanner() {
@@ -1136,43 +840,20 @@
         els.scannerStatus.textContent = "المتصفح لا يدعم الكاميرا المباشرة. اكتب رقم الباركود في حقل البحث.";
         return;
       }
-
       const detector = createBarcodeDetector();
-
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } }
-        });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } } });
         state.scannerStream = stream;
         els.scannerVideo.srcObject = stream;
         await els.scannerVideo.play();
-
-        if (!detector) {
-          els.scannerStatus.textContent = "الكاميرا تعمل. إذا لم يتم الالتقاط تلقائيًا فاكتب رقم الباركود في البحث.";
-          return;
-        }
-
-        els.scannerStatus.textContent = "وجّه الكاميرا نحو الباركود الرقمي...";
+        if (!detector) { els.scannerStatus.textContent = "الكاميرا تعمل. إذا لم يتم الالتقاط تلقائيًا فاكتب رقم الباركود في البحث."; return; }
+        els.scannerStatus.textContent = "وجّه الكاميرا نحو باركود المنتج...";
         const tick = async () => {
           if (!els.scannerModal.classList.contains("open")) return;
           try {
             if (els.scannerVideo.readyState >= 2) {
               const codes = await detector.detect(els.scannerVideo);
-              if (codes && codes.length) {
-                for (const c of codes) {
-                  const raw = String(c.rawValue || "").trim();
-                  if (!raw || isUrlLike(raw)) continue;
-                  const digitsOnly = raw.replace(/\D/g, "");
-                  const queryCode = digitsOnly.length >= 6 ? digitsOnly : raw;
-
-                  els.searchInput.value = queryCode;
-                  applyFilters(true, true);
-                  stopScanner();
-                  els.scannerModal.classList.remove("open");
-                  showToast(`تم التقاط الباركود: ${queryCode}`);
-                  return;
-                }
-              }
+              if (codes && codes.length) { for (const c of codes) { if (handleCapturedBarcode(c.rawValue)) return; } }
             }
           } catch (_) {}
           state.scannerRaf = requestAnimationFrame(tick);
@@ -1184,49 +865,26 @@
     }
 
     function stopScanner() {
-      if (state.scannerRaf) {
-        cancelAnimationFrame(state.scannerRaf);
-        state.scannerRaf = null;
-      }
-      if (state.scannerStream) {
-        state.scannerStream.getTracks().forEach(t => t.stop());
-        state.scannerStream = null;
-      }
+      if (state.scannerRaf) { cancelAnimationFrame(state.scannerRaf); state.scannerRaf = null; }
+      if (state.scannerStream) { state.scannerStream.getTracks().forEach(t => t.stop()); state.scannerStream = null; }
     }
 
     function checkHashProduct() {
-      const h = window.location.hash || "";
-      const match = h.match(/^#p=(.+)$/);
+      const h = window.location.hash || "", match = h.match(/^#p=(.+)$/);
       if (match && match[1]) {
-        const key = decodeURIComponent(match[1]);
-        const found = state.allProducts.find(p => p.key === key);
-        if (found) {
-          openDetail(found.key);
-        }
+        const found = state.allProducts.find(p => p.key === decodeURIComponent(match[1]));
+        if (found) openDetail(found.key, false);
       }
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    function escapeJs(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
+    function escapeJs(str) { return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
     async function loadCatalog(preferCsv = false) {
       const token = ++state.loadToken;
       els.alertBox.style.display = "none";
       els.statusText.textContent = preferCsv ? "جاري تحميل الكتالوج من ملف CSV..." : "جاري الاتصال بـ Supabase...";
-
       if (preferCsv) {
         try {
           const items = await fetchFromCSV();
@@ -1245,7 +903,6 @@
           return;
         }
       }
-
       try {
         state.source = "Supabase";
         els.sourceBadge.textContent = "المصدر: Supabase";
@@ -1263,69 +920,32 @@
     els.searchInput.addEventListener("input", () => applyFilters(true, true));
     els.categorySelect.addEventListener("change", () => applyFilters(true, true));
     els.brandSelect.addEventListener("change", () => applyFilters(true, true));
-
-    els.resetBtn.addEventListener("click", () => {
-      els.searchInput.value = "";
-      els.categorySelect.value = "";
-      els.brandSelect.value = "";
-      applyFilters(true, true);
-    });
-
-    els.loadMoreBtn.addEventListener("click", () => {
-      state.visibleCount += CFG.pageSize;
-      renderGrid(true);
-    });
-
+    els.resetBtn.addEventListener("click", () => { els.searchInput.value = ""; els.categorySelect.value = ""; els.brandSelect.value = ""; applyFilters(true, true); });
+    els.loadMoreBtn.addEventListener("click", () => { state.visibleCount += CFG.pageSize; renderGrid(true); });
     els.retryBtn.addEventListener("click", () => loadCatalog(false));
     els.fallbackCsvBtn.addEventListener("click", () => loadCatalog(true));
     els.useCsvNowBtn.addEventListener("click", () => loadCatalog(true));
-
-    els.openCartBtn.addEventListener("click", () => {
-      renderCartModal();
-      els.cartModal.classList.add("open");
-    });
-
-    els.clearCartBtn.addEventListener("click", () => {
-      state.cart = {};
-      saveCart();
-      renderCartModal();
-      renderGrid(true);
-      showToast("تم تفريغ قائمة الطلب");
-    });
-
+    els.openCartBtn.addEventListener("click", () => { renderCartModal(); els.cartModal.classList.add("open"); });
+    els.clearCartBtn.addEventListener("click", () => { state.cart = {}; saveCart(); renderCartModal(); renderGrid(true); showToast("تم تفريغ قائمة الطلب"); });
     els.copyOrderBtn.addEventListener("click", () => {
       const entries = Object.values(state.cart);
-      if (!entries.length) {
-        showToast("القائمة فارغة");
-        return;
-      }
+      if (!entries.length) { showToast("القائمة فارغة"); return; }
       let total = 0;
-      const lines = entries.map(item => {
-        const sub = (Number(item.price) || 0) * (Number(item.qty) || 0);
-        total += sub;
-        return `- ${item.name} (${item.qty}) = ${sub.toFixed(2)} ر.س`;
-      });
+      const lines = entries.map(item => { const sub = (Number(item.price) || 0) * (Number(item.qty) || 0); total += sub; return `- ${item.name} (${item.qty}) = ${sub.toFixed(2)} ر.س`; });
       lines.push(`الإجمالي التقريبي: ${total.toFixed(2)} ر.س`);
       copyText(lines.join("\n"), "تم نسخ ملخص الطلب");
     });
-
     els.scanBtn.addEventListener("click", startScanner);
-
     document.querySelectorAll("[data-close]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-close");
-        const modal = document.getElementById(id);
+        const id = btn.getAttribute("data-close"), modal = document.getElementById(id);
         if (modal) modal.classList.remove("open");
         if (id === "scannerModal") stopScanner();
       });
     });
-
     [els.cartModal, els.detailModal, els.scannerModal].forEach(backdrop => {
       backdrop.addEventListener("click", e => {
-        if (e.target === backdrop) {
-          backdrop.classList.remove("open");
-          if (backdrop === els.scannerModal) stopScanner();
-        }
+        if (e.target === backdrop) { backdrop.classList.remove("open"); if (backdrop === els.scannerModal) stopScanner(); }
       });
     });
 
