@@ -7,18 +7,18 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #f4f7f5;
       --surface: #ffffff;
-      --surface-soft: #eef3f0;
-      --text: #11221b;
-      --muted: #5c7067;
+      --surface-soft: #edf3ef;
+      --text: #0f241c;
+      --muted: #586e64;
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --accent: #059669;
+      --accent: #0d9488;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
-      --border: #d9e4de;
-      --shadow: 0 8px 24px rgba(17, 34, 27, 0.06);
+      --border: #d7e3dc;
+      --shadow: 0 8px 24px rgba(15, 36, 28, 0.06);
       --radius: 14px;
     }
 
@@ -65,7 +65,7 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -81,7 +81,7 @@
     .brand p {
       margin: 0;
       font-size: 12px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .stats-bar {
@@ -109,9 +109,6 @@
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .container {
@@ -129,7 +126,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     input, select, button {
@@ -153,11 +150,6 @@
       font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
     }
 
     .btn-primary {
@@ -174,6 +166,22 @@
     .btn-danger {
       background: var(--danger);
       color: #fff;
+    }
+
+    .progress-wrap {
+      height: 5px;
+      background: #dce8e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
     }
 
     .status-line {
@@ -310,12 +318,21 @@
       font-size: 12.5px;
     }
 
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
     .load-more-wrap {
       text-align: center;
       margin: 22px 0 36px;
     }
 
-    /* Modals & Drawers */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -420,7 +437,7 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #11221b;
+      background: #0f241c;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
@@ -428,7 +445,7 @@
       font-weight: 700;
       z-index: 90;
       display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
@@ -472,8 +489,12 @@
       </div>
     </section>
 
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
     <div class="status-line">
-      <div id="statusText">جاري تحميل المنتجات...</div>
+      <div id="statusText">جاري الاتصال بالكتالوج...</div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="source-tag" id="sourceBadge">المصدر: Supabase</span>
         <button id="fallbackCsvBtn" class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;">
@@ -498,7 +519,6 @@
     </div>
   </main>
 
-  <!-- Cart Modal -->
   <div id="cartModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="modal">
       <div class="modal-head">
@@ -516,7 +536,6 @@
     </div>
   </div>
 
-  <!-- Product Detail Modal -->
   <div id="detailModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="modal">
       <div class="modal-head">
@@ -527,7 +546,6 @@
     </div>
   </div>
 
-  <!-- Barcode Scanner Modal -->
   <div id="scannerModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
     <div class="modal">
       <div class="modal-head">
@@ -536,7 +554,7 @@
       </div>
       <video id="scannerVideo" playsinline muted></video>
       <p id="scannerStatus" style="font-size:13px; color:var(--muted); margin:10px 0 0;">
-        وجّه الكاميرا نحو الباركود، أو اكتب الباركود يدويًا في حقل البحث.
+        وجّه الكاميرا نحو باركود المنتج الرقمي (يتجاهل روابط QR تلقائيًا).
       </p>
     </div>
   </div>
@@ -549,6 +567,7 @@
       supabaseKey: "sb_publishable_Xeo54iI9kxJ0n00f71A_yA_QNvmRC3H",
       table: "marsad_products_v3",
       batchSize: 1000,
+      pageSize: 48,
       csvFallbackFile: "Marsad_V2_Import_Ready.csv",
       cartStorageKey: "marsad_order_cart_v1"
     };
@@ -561,11 +580,12 @@
     const state = {
       allProducts: [],
       filtered: [],
-      visibleCount: 48,
+      visibleCount: CFG.pageSize,
       cart: loadCart(),
       source: "Supabase",
       scannerStream: null,
-      scannerRaf: null
+      scannerRaf: null,
+      loadToken: 0
     };
 
     const els = {
@@ -578,6 +598,8 @@
       brandSelect: document.getElementById("brandSelect"),
       scanBtn: document.getElementById("scanBtn"),
       resetBtn: document.getElementById("resetBtn"),
+      progressWrap: document.getElementById("progressWrap"),
+      progressBar: document.getElementById("progressBar"),
       statusText: document.getElementById("statusText"),
       sourceBadge: document.getElementById("sourceBadge"),
       fallbackCsvBtn: document.getElementById("fallbackCsvBtn"),
@@ -610,6 +632,30 @@
       return "";
     }
 
+    function normalizeText(str) {
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      const easternDigits = "۰۱۲۳۴۵۶۷۸۹";
+      let out = String(str || "").toLowerCase();
+
+      for (let i = 0; i < 10; i++) {
+        out = out.split(arabicDigits[i]).join(String(i));
+        out = out.split(easternDigits[i]).join(String(i));
+      }
+
+      return out
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[\u064B-\u065F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isUrlLike(val) {
+      const s = String(val || "").trim().toLowerCase();
+      return s.startsWith("http://") || s.startsWith("https://") || s.includes("onelink.to") || s.startsWith("www.");
+    }
+
     function showToast(msg) {
       els.toast.textContent = msg;
       els.toast.style.display = "block";
@@ -617,6 +663,11 @@
       showToast._t = setTimeout(() => {
         els.toast.style.display = "none";
       }, 2200);
+    }
+
+    function setProgress(pct, active = true) {
+      els.progressWrap.style.display = active ? "block" : "none";
+      els.progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
     }
 
     function loadCart() {
@@ -665,20 +716,33 @@
           image,
           price,
           created_at: createdAt,
-          raw: r
+          _search: normalizeText(`${name} ${brand} ${category} ${barcode} ${key}`)
         };
       });
     }
 
-    async function fetchAllFromSupabase() {
+    function syncCatalogUI(items, isFinal = false) {
+      state.allProducts = items;
+      els.totalCountPill.textContent = `إجمالي المنتجات: ${items.length.toLocaleString("en-US")}`;
+      updateLastCatalogDate(items);
+      populateFilters(items);
+      applyFilters(false, isFinal);
+      if (isFinal) {
+        checkHashProduct();
+      }
+    }
+
+    async function fetchSupabaseStreaming(token) {
       if (!supabaseClient) {
         throw new Error("مكتبة Supabase غير متاحة في المتصفح.");
       }
 
       let all = [];
       let from = 0;
+      setProgress(12, true);
 
       while (true) {
+        if (token !== state.loadToken) return null;
         const to = from + CFG.batchSize - 1;
         const { data, error } = await supabaseClient
           .from(CFG.table)
@@ -692,12 +756,16 @@
 
         const chunk = Array.isArray(data) ? data : [];
         all = all.concat(normalizeRows(chunk, from));
+        const hasMore = chunk.length === CFG.batchSize;
 
-        els.statusText.textContent = `جاري سحب البيانات من Supabase: ${all.length.toLocaleString("en-US")} منتج...`;
+        setProgress(hasMore ? Math.min(90, 15 + (all.length / 11357) * 75) : 100, hasMore);
+        els.statusText.textContent = hasMore
+          ? `تم تحميل ${all.length.toLocaleString("en-US")} منتج — جاري استكمال الباقي...`
+          : `جاهز — تم تحميل ${all.length.toLocaleString("en-US")} منتج من Supabase`;
 
-        if (chunk.length < CFG.batchSize) {
-          break;
-        }
+        syncCatalogUI(all, !hasMore);
+
+        if (!hasMore) break;
         from += CFG.batchSize;
       }
 
@@ -767,11 +835,13 @@
     }
 
     async function fetchFromCSV() {
+      setProgress(45, true);
       const res = await fetch(`${CFG.csvFallbackFile}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) {
         throw new Error(`تعذّر قراءة ملف CSV (${res.status})`);
       }
       const csvText = await res.text();
+      setProgress(100, false);
       return parseCSV(csvText);
     }
 
@@ -824,34 +894,59 @@
       if (brands.includes(prevBrand)) els.brandSelect.value = prevBrand;
     }
 
-    function applyFilters(resetVisible = true) {
-      const q = els.searchInput.value.trim().toLowerCase();
+    function applyFilters(resetVisible = true, showEmptyHint = true) {
+      const qNorm = normalizeText(els.searchInput.value);
+      const tokens = qNorm ? qNorm.split(" ").filter(Boolean) : [];
       const cat = els.categorySelect.value;
       const brand = els.brandSelect.value;
 
       state.filtered = state.allProducts.filter(item => {
         if (cat && item.category !== cat) return false;
         if (brand && item.brand !== brand) return false;
-        if (q) {
-          const hay = `${item.name} ${item.brand} ${item.category} ${item.barcode} ${item.product_id}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+        if (tokens.length) {
+          return tokens.every(t => item._search.includes(t));
         }
         return true;
       });
 
       if (resetVisible) {
-        state.visibleCount = 48;
+        state.visibleCount = CFG.pageSize;
       }
-      renderGrid();
+      renderGrid(showEmptyHint);
     }
 
-    function renderGrid() {
+    function searchAllScopesReset() {
+      els.categorySelect.value = "";
+      els.brandSelect.value = "";
+      applyFilters(true, true);
+    }
+
+    function renderGrid(showEmptyHint = true) {
       const slice = state.filtered.slice(0, state.visibleCount);
-      els.totalCountPill.textContent = `إجمالي المنتجات: ${state.allProducts.length.toLocaleString("en-US")}`;
-      els.statusText.textContent = `عرض ${slice.length.toLocaleString("en-US")} من أصل ${state.filtered.length.toLocaleString("en-US")} منتج`;
+      const hasActiveFilters = Boolean(els.searchInput.value.trim() || els.categorySelect.value || els.brandSelect.value);
+
+      if (state.allProducts.length > 0 && hasActiveFilters) {
+        els.statusText.textContent = `عرض ${slice.length.toLocaleString("en-US")} من أصل ${state.filtered.length.toLocaleString("en-US")} منتج مطابق`;
+      }
 
       if (!slice.length) {
-        els.productsGrid.innerHTML = `<div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:24px; text-align:center; color:var(--muted);">لا توجد منتجات مطابقة لبحثك الحالي.</div>`;
+        if (!state.allProducts.length && !showEmptyHint) {
+          els.productsGrid.innerHTML = "";
+          els.loadMoreBtn.style.display = "none";
+          return;
+        }
+
+        const hasScopeFilter = Boolean(els.categorySelect.value || els.brandSelect.value);
+        els.productsGrid.innerHTML = `
+          <div class="empty-state">
+            <div style="margin-bottom:10px;">لا توجد منتجات مطابقة لبحثك الحالي.</div>
+            ${
+              hasScopeFilter && els.searchInput.value.trim()
+                ? `<button class="btn btn-primary" type="button" onclick="searchAllScopesReset()">بحث عن "${escapeHtml(els.searchInput.value.trim())}" في كل الأقسام</button>`
+                : `<button class="btn btn-soft" type="button" onclick="document.getElementById('resetBtn').click()">إعادة ضبط الفلاتر</button>`
+            }
+          </div>
+        `;
         els.loadMoreBtn.style.display = "none";
         return;
       }
@@ -1021,15 +1116,28 @@
       document.body.removeChild(ta);
     }
 
+    function createBarcodeDetector() {
+      if (typeof window.BarcodeDetector !== "function") return null;
+      const preferredFormats = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf"];
+      try {
+        return new window.BarcodeDetector({ formats: preferredFormats });
+      } catch (_) {
+        try {
+          return new window.BarcodeDetector();
+        } catch (__) {
+          return null;
+        }
+      }
+    }
+
     async function startScanner() {
       els.scannerModal.classList.add("open");
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        els.scannerStatus.textContent = "المتصفح لا يدعم الكاميرا المباشرة. استخدم حقل البحث لكتابة الباركود.";
+        els.scannerStatus.textContent = "المتصفح لا يدعم الكاميرا المباشرة. اكتب رقم الباركود في حقل البحث.";
         return;
       }
 
-      const hasDetector = typeof window.BarcodeDetector === "function";
-      const detector = hasDetector ? new window.BarcodeDetector() : null;
+      const detector = createBarcodeDetector();
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -1040,24 +1148,30 @@
         await els.scannerVideo.play();
 
         if (!detector) {
-          els.scannerStatus.textContent = "الكاميرا تعمل. إذا لم يلتقط الباركود تلقائيًا فاكتبه في حقل البحث.";
+          els.scannerStatus.textContent = "الكاميرا تعمل. إذا لم يتم الالتقاط تلقائيًا فاكتب رقم الباركود في البحث.";
           return;
         }
 
-        els.scannerStatus.textContent = "جاري البحث عن الباركود...";
+        els.scannerStatus.textContent = "وجّه الكاميرا نحو الباركود الرقمي...";
         const tick = async () => {
           if (!els.scannerModal.classList.contains("open")) return;
           try {
             if (els.scannerVideo.readyState >= 2) {
               const codes = await detector.detect(els.scannerVideo);
-              if (codes && codes.length && codes[0].rawValue) {
-                const code = String(codes[0].rawValue).trim();
-                els.searchInput.value = code;
-                applyFilters(true);
-                stopScanner();
-                els.scannerModal.classList.remove("open");
-                showToast(`تم التقاط الباركود: ${code}`);
-                return;
+              if (codes && codes.length) {
+                for (const c of codes) {
+                  const raw = String(c.rawValue || "").trim();
+                  if (!raw || isUrlLike(raw)) continue;
+                  const digitsOnly = raw.replace(/\D/g, "");
+                  const queryCode = digitsOnly.length >= 6 ? digitsOnly : raw;
+
+                  els.searchInput.value = queryCode;
+                  applyFilters(true, true);
+                  stopScanner();
+                  els.scannerModal.classList.remove("open");
+                  showToast(`تم التقاط الباركود: ${queryCode}`);
+                  return;
+                }
               }
             }
           } catch (_) {}
@@ -1109,21 +1223,22 @@
     }
 
     async function loadCatalog(preferCsv = false) {
+      const token = ++state.loadToken;
       els.alertBox.style.display = "none";
       els.statusText.textContent = preferCsv ? "جاري تحميل الكتالوج من ملف CSV..." : "جاري الاتصال بـ Supabase...";
 
       if (preferCsv) {
         try {
           const items = await fetchFromCSV();
-          state.allProducts = items;
+          if (token !== state.loadToken) return;
           state.source = "CSV";
           els.sourceBadge.textContent = "المصدر: CSV";
-          updateLastCatalogDate(items);
-          populateFilters(items);
-          applyFilters(true);
-          checkHashProduct();
+          els.statusText.textContent = `جاهز — تم تحميل ${items.length.toLocaleString("en-US")} منتج من CSV`;
+          syncCatalogUI(items, true);
           return;
         } catch (csvErr) {
+          if (token !== state.loadToken) return;
+          setProgress(0, false);
           els.alertMessage.textContent = csvErr.message || "فشل تحميل ملف CSV";
           els.alertBox.style.display = "block";
           els.statusText.textContent = "تعذّر التحميل";
@@ -1132,15 +1247,12 @@
       }
 
       try {
-        const items = await fetchAllFromSupabase();
-        state.allProducts = items;
         state.source = "Supabase";
         els.sourceBadge.textContent = "المصدر: Supabase";
-        updateLastCatalogDate(items);
-        populateFilters(items);
-        applyFilters(true);
-        checkHashProduct();
+        await fetchSupabaseStreaming(token);
       } catch (err) {
+        if (token !== state.loadToken) return;
+        setProgress(0, false);
         const msg = err && err.message ? err.message : "خطأ غير معروف";
         els.alertMessage.textContent = `${msg} — يمكنك إعادة المحاولة أو تشغيل النسخة الاحتياطية من ملف CSV فورًا.`;
         els.alertBox.style.display = "block";
@@ -1148,21 +1260,20 @@
       }
     }
 
-    // Event Listeners
-    els.searchInput.addEventListener("input", () => applyFilters(true));
-    els.categorySelect.addEventListener("change", () => applyFilters(true));
-    els.brandSelect.addEventListener("change", () => applyFilters(true));
+    els.searchInput.addEventListener("input", () => applyFilters(true, true));
+    els.categorySelect.addEventListener("change", () => applyFilters(true, true));
+    els.brandSelect.addEventListener("change", () => applyFilters(true, true));
 
     els.resetBtn.addEventListener("click", () => {
       els.searchInput.value = "";
       els.categorySelect.value = "";
       els.brandSelect.value = "";
-      applyFilters(true);
+      applyFilters(true, true);
     });
 
     els.loadMoreBtn.addEventListener("click", () => {
-      state.visibleCount += 48;
-      renderGrid();
+      state.visibleCount += CFG.pageSize;
+      renderGrid(true);
     });
 
     els.retryBtn.addEventListener("click", () => loadCatalog(false));
@@ -1178,7 +1289,7 @@
       state.cart = {};
       saveCart();
       renderCartModal();
-      renderGrid();
+      renderGrid(true);
       showToast("تم تفريغ قائمة الطلب");
     });
 
