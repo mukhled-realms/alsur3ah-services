@@ -38,7 +38,7 @@
       z-index: 30;
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
     }
 
@@ -90,7 +90,210 @@
       cursor: pointer;
     }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+    /* شريط الإعلان والخدمات العلوية */
+    .promo-strip {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ad-float-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .ad-mini-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: var(--shadow);
+      font-size: 12.5px;
+    }
+
+    .ad-mini-bar.visible { display: inline-flex; }
+
+    .ad-mini-open {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ad-cta-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ad-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ad-card.collapsed { display: none; }
+
+    .ad-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .radar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .radar-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      flex-shrink: 0;
+    }
+
+    .radar-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(22, 163, 74, 0.55);
+      animation: softRadar 2.4s ease-out infinite;
+    }
+
+    @keyframes softRadar {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      75% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .ad-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ad-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
+    .ad-sub { font-size: 12.5px; color: var(--muted); }
+
+    .ad-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-btn:hover { background: #15803d; }
+
+    .ad-mini-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* بطاقة تعريف وتدرج الأصناف القابلة للطي والتصغير */
+    .showcase-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .showcase-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .showcase-body {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .showcase-body.collapsed { display: none; }
+
+    .showcase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 14px 16px 16px; }
 
     .controls {
       background: var(--surface);
@@ -156,14 +359,10 @@
       color: var(--muted);
     }
 
-    .source-tag {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
+    /* إخفاء شارة المصدر وزر CSV للزائر العادي مع الإبقاء على الوظيفة الاحتياطية */
+    .source-tag,
+    #fallbackCsvBtn {
+      display: none !important;
     }
 
     .alert-box {
@@ -361,6 +560,67 @@
     </div>
   </header>
 
+  <section class="promo-strip" aria-label="الخدمات والتعريف بالكتالوج">
+    <!-- بطاقة إعلان مكتب السرعة للأستاذ همام -->
+    <div class="ad-float-wrap">
+      <div id="adMiniBar" class="ad-mini-bar">
+        <button id="adExpandBtn" class="ad-mini-open" type="button">
+          <span class="radar-dot" aria-hidden="true"></span>
+          <span>مكتب السرعة للخدمات الرقمية</span>
+        </button>
+        <span class="ad-cta-note">أعلن معنا · احجز مساحتك</span>
+      </div>
+
+      <div id="adFullCard" class="ad-card">
+        <div class="ad-head">
+          <div class="radar-status">
+            <span class="radar-dot" aria-hidden="true"></span>
+            <span>متاح للمتابعة وخدمتك</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="ad-cta-note">أعلن معنا · احجز مساحتك</span>
+            <button id="adCollapseBtn" class="ad-mini-btn" type="button" title="تصغير البطاقة">تصغير</button>
+          </div>
+        </div>
+
+        <div class="ad-title-row">
+          <h2 class="ad-title">مكتب السرعة للخدمات الرقمية</h2>
+          <span class="ad-sub">خدمات حكومية · بإشراف الأستاذ همام</span>
+        </div>
+
+        <div class="ad-actions">
+          <span class="ad-sub" dir="ltr">+966 57 761 9578</span>
+          <a
+            class="wa-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://wa.me/966577619578?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%87%D9%85%D8%A7%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D9%85%D8%B1%D8%B5%D8%AF%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A9%20%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9.%0A%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%D8%A9%3A%20"
+          >
+            مراسلة عبر الواتساب
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- مقدمة تعريفية وتدرج الأصناف قابلة للطي والتصغير -->
+    <div class="showcase-banner">
+      <div class="showcase-top">
+        <h2 class="showcase-heading">تصفح المنتجات والأقسام — تشكيلة متدرجة من السوق</h2>
+        <button id="showcaseToggleBtn" class="ad-mini-btn" type="button">تصغير</button>
+      </div>
+      <div id="showcaseBody" class="showcase-body">
+        <div>ابدأ بتصفح المشروبات والعصائر والشيبس والأصناف الجديدة في السوق، ثم انتقل تدريجياً إلى المواد والمنتجات الأثقل والأكثر استهلاكاً، أو ابحث مباشرة بالاسم أو الباركود.</div>
+        <div class="showcase-chips">
+          <span class="chip">بيبسي ومشروبات</span>
+          <span class="chip">عصائر</span>
+          <span class="chip">شيبس وتسالي</span>
+          <span class="chip">أصناف جديدة</span>
+          <span class="chip">مواد أثقل ومتنوعة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main class="container">
     <section class="controls">
       <input id="searchInput" class="input" type="search" placeholder="ابحث باسم المنتج أو الباركود أو العلامة..." />
@@ -375,7 +635,7 @@
     <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
 
     <div class="status-line">
-      <div id="statusText">جاري الاتصال بالكتالوج...</div>
+      <div id="statusText">جاري تجهيز الكتالوج...</div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="source-tag" id="sourceBadge">المصدر: Supabase</span>
         <button id="fallbackCsvBtn" class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;">تحميل من CSV</button>
@@ -494,7 +754,13 @@
       scannerModal: document.getElementById("scannerModal"),
       scannerVideo: document.getElementById("scannerVideo"),
       scannerStatus: document.getElementById("scannerStatus"),
-      toast: document.getElementById("toast")
+      toast: document.getElementById("toast"),
+      adFullCard: document.getElementById("adFullCard"),
+      adMiniBar: document.getElementById("adMiniBar"),
+      adCollapseBtn: document.getElementById("adCollapseBtn"),
+      adExpandBtn: document.getElementById("adExpandBtn"),
+      showcaseToggleBtn: document.getElementById("showcaseToggleBtn"),
+      showcaseBody: document.getElementById("showcaseBody")
     };
 
     function get(row, ...keys) {
@@ -595,19 +861,21 @@
     }
 
     async function fetchSupabaseStreaming(token) {
-      if (!supabaseClient) throw new Error("مكتبة Supabase غير متاحة في المتصفح.");
+      if (!supabaseClient) throw new Error("تعذّر تهيئة الاتصال بالكتالوج.");
       let all = [], from = 0;
       setProgress(12, true);
       while (true) {
         if (token !== state.loadToken) return null;
         const to = from + CFG.batchSize - 1;
         const { data, error } = await supabaseClient.from(CFG.table).select("*").order("id", { ascending: true }).range(from, to);
-        if (error) throw new Error(error.message || "خطأ في الاتصال بقاعدة البيانات");
+        if (error) throw new Error(error.message || "خطأ في الاتصال بالكتالوج");
         const chunk = Array.isArray(data) ? data : [];
         all = all.concat(normalizeRows(chunk, from));
         const hasMore = chunk.length === CFG.batchSize;
         setProgress(hasMore ? Math.min(90, 15 + (all.length / 11357) * 75) : 100, hasMore);
-        els.statusText.textContent = hasMore ? `تم تحميل ${all.length.toLocaleString("en-US")} منتج — جاري استكمال الباقي...` : `جاهز — تم تحميل ${all.length.toLocaleString("en-US")} منتج من Supabase`;
+        els.statusText.textContent = hasMore
+          ? "جاري تجهيز الكتالوج وتصفية الأقسام..."
+          : `جاهز — ${all.length.toLocaleString("en-US")} منتج متاح للتصفح والبحث`;
         syncCatalogUI(all, !hasMore);
         if (!hasMore) break;
         from += CFG.batchSize;
@@ -649,7 +917,7 @@
     async function fetchFromCSV() {
       setProgress(45, true);
       const res = await fetch(`${CFG.csvFallbackFile}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`تعذّر قراءة ملف CSV (${res.status})`);
+      if (!res.ok) throw new Error(`تعذّر قراءة البيانات الاحتياطية (${res.status})`);
       const csvText = await res.text();
       setProgress(100, false);
       return parseCSV(csvText);
@@ -884,20 +1152,20 @@
     async function loadCatalog(preferCsv = false) {
       const token = ++state.loadToken;
       els.alertBox.style.display = "none";
-      els.statusText.textContent = preferCsv ? "جاري تحميل الكتالوج من ملف CSV..." : "جاري الاتصال بـ Supabase...";
+      els.statusText.textContent = "جاري تجهيز الكتالوج...";
       if (preferCsv) {
         try {
           const items = await fetchFromCSV();
           if (token !== state.loadToken) return;
           state.source = "CSV";
           els.sourceBadge.textContent = "المصدر: CSV";
-          els.statusText.textContent = `جاهز — تم تحميل ${items.length.toLocaleString("en-US")} منتج من CSV`;
+          els.statusText.textContent = `جاهز — ${items.length.toLocaleString("en-US")} منتج متاح للتصفح والبحث`;
           syncCatalogUI(items, true);
           return;
         } catch (csvErr) {
           if (token !== state.loadToken) return;
           setProgress(0, false);
-          els.alertMessage.textContent = csvErr.message || "فشل تحميل ملف CSV";
+          els.alertMessage.textContent = csvErr.message || "تعذّر تحميل الكتالوج";
           els.alertBox.style.display = "block";
           els.statusText.textContent = "تعذّر التحميل";
           return;
@@ -911,11 +1179,27 @@
         if (token !== state.loadToken) return;
         setProgress(0, false);
         const msg = err && err.message ? err.message : "خطأ غير معروف";
-        els.alertMessage.textContent = `${msg} — يمكنك إعادة المحاولة أو تشغيل النسخة الاحتياطية من ملف CSV فورًا.`;
+        els.alertMessage.textContent = `${msg} — يمكنك إعادة المحاولة أو تشغيل النسخة الاحتياطية الآن.`;
         els.alertBox.style.display = "block";
-        els.statusText.textContent = "فشل الاتصال بـ Supabase";
+        els.statusText.textContent = "تعذّر الاتصال بالكتالوج";
       }
     }
+
+    // التحكم بتصغير وإعادة إظهار بطاقة مكتب السرعة ومقدمة الأصناف
+    els.adCollapseBtn.addEventListener("click", () => {
+      els.adFullCard.classList.add("collapsed");
+      els.adMiniBar.classList.add("visible");
+    });
+
+    els.adExpandBtn.addEventListener("click", () => {
+      els.adFullCard.classList.remove("collapsed");
+      els.adMiniBar.classList.remove("visible");
+    });
+
+    els.showcaseToggleBtn.addEventListener("click", () => {
+      const isCollapsed = els.showcaseBody.classList.toggle("collapsed");
+      els.showcaseToggleBtn.textContent = isCollapsed ? "توسيع" : "تصغير";
+    });
 
     els.searchInput.addEventListener("input", () => applyFilters(true, true));
     els.categorySelect.addEventListener("change", () => applyFilters(true, true));
