@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مرصد الميدان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <span class="brand-badge" aria-hidden="true">م</span>
+        <div>
+          <h1 class="brand-title">مرصد الميدان</h1>
+          <p class="demo-tag">مسودة تجريبية</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="view-worker">
+      <section class="map-wrapper" aria-label="خريطة الجولة">
+        <div id="riyadh-map" class="map-canvas">
+          <p>مكان الخريطة في المعاينة</p>
+        </div>
+        <div class="map-overlay-pill">
+          مسار تجريبي · <bdi id="overlay-progress">0 / 3</bdi>
+        </div>
+      </section>
+
+      <section class="bottom-sheet" aria-labelledby="task-title">
+        <div id="stop-pills-bar"></div>
+        <div id="worker-stop-card">
+          <h2 id="task-title">المحطة التالية</h2>
+          <p>بقالة 1000 · حي الندوة</p>
+          <p>وجهة وهمية لاختبار شكل بطاقة المهمة.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
