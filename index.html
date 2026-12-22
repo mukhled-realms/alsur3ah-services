@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#115e59">
-  <meta name="description" content="مرصد: تصفّح المنتجات وجهّز قائمتك ونسّق التوصيل.">
+  <meta name="description" content="مرصد: تصفّح المنتجات وجهّز قائمتك وانسخ ملخص الطلب.">
   <title>مرصد | كتالوج المنتجات</title>
 
   <style>
@@ -18,7 +18,6 @@
       --line: #cfdfd7;
       --accent: #0f766e;
       --brand: #115e59;
-      --status: #166534;
     }
 
     :root[data-theme="dark"] {
@@ -30,7 +29,6 @@
       --muted: #bdd0c5;
       --line: #375245;
       --brand: #8be4d6;
-      --status: #b7f7c9;
     }
 
     * { box-sizing: border-box; }
@@ -47,15 +45,10 @@
     a, button, input, select, textarea, summary {
       -webkit-tap-highlight-color: transparent;
     }
-
-    :focus-visible {
-      outline: 3px solid #3c9df5;
-      outline-offset: 3px;
-    }
-
+    :focus-visible { outline: 3px solid #3c9df5; outline-offset: 3px; }
     a, button { touch-action: manipulation; }
 
-    button, .button {
+    button {
       display: inline-flex;
       justify-content: center;
       align-items: center;
@@ -74,7 +67,6 @@
 
     button:disabled { opacity: .6; cursor: default; }
     .primary { background: var(--accent); border-color: transparent; color: #fff; }
-    .whatsapp { background: #166534; border-color: transparent; color: #fff; }
 
     input, select, textarea {
       display: block;
@@ -106,7 +98,6 @@
     .brand small { color: #d4f5ee; }
     .logo { display: grid; place-items: center; background: #ffffff24; width: 43px; height: 43px; border-radius: 13px; }
     .theme { background: transparent; color: #fff; border-color: #ffffff70; }
-
     main { padding-block: 12px 30px; }
 
     .panel, .product {
@@ -116,30 +107,6 @@
     }
 
     .panel { padding: 13px; margin-bottom: 12px; }
-
-    .presence {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--status);
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--soft);
-      font-size: .85rem;
-    }
-
-    .dot { width: 9px; height: 9px; background: #22c55e; border-radius: 50%; }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 #22c55e00; }
-      35% { box-shadow: 0 0 0 5px #22c55e40; }
-      75% { box-shadow: 0 0 0 8px #22c55e00; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .dot { animation: pulse 3s ease-out 3; }
-    }
 
     .filters {
       display: grid;
@@ -210,7 +177,6 @@
         <span class="logo" aria-hidden="true">📡</span>
         <div><h1>مرصد</h1><small>كتالوج المنتجات التجاري</small></div>
       </div>
-
       <div class="row">
         <button id="theme" class="theme" type="button" aria-label="تبديل المظهر">🌙</button>
         <button id="openCart" type="button">قائمة الطلب (0)</button>
@@ -219,20 +185,6 @@
   </header>
 
   <main class="wrap">
-    <section class="panel" aria-labelledby="courierTitle">
-      <div class="row between">
-        <div>
-          <div class="row">
-            <h2 id="courierTitle">🛵 مندوب توصيل</h2>
-            <span class="presence"><span class="dot" aria-hidden="true"></span>متاح للتواصل</span>
-          </div>
-          <p class="muted">لتنسيق طلبات البقالات والتوصيل.</p>
-        </div>
-        <a id="courierChat" class="button whatsapp" target="_blank"
-           rel="noopener noreferrer">تواصل عبر واتساب</a>
-      </div>
-    </section>
-
     <section class="panel filters" aria-label="البحث والتصفية">
       <div>
         <label for="search">ابحث عن منتج</label>
@@ -257,7 +209,6 @@
       <button id="reload" type="button">تحديث العرض</button>
     </div>
     <p id="catalogDate" class="muted"></p>
-
     <section id="products" class="grid" aria-label="المنتجات"></section>
     <div class="more"><button id="more" type="button" hidden>عرض المزيد</button></div>
   </main>
@@ -271,8 +222,8 @@
     <p id="total" class="price"></p>
 
     <section class="delivery" aria-labelledby="deliveryTitle">
-      <h3 id="deliveryTitle">تنسيق التوصيل</h3>
-      <p class="muted">السعر والتوفر وأجرة التوصيل تُؤكَّد بالمحادثة قبل التنفيذ.</p>
+      <h3 id="deliveryTitle">ملخص الطلب</h3>
+      <p class="muted">يمكنك نسخ القائمة. النسخ لا يرسل طلبًا ولا يؤكد التوفر أو التوصيل.</p>
 
       <div class="field">
         <label for="note">اسم البقالة أو العبوة المطلوبة (اختياري)</label>
@@ -280,7 +231,7 @@
       </div>
 
       <details class="field" id="locationDetails">
-        <summary>📍 إضافة موقع التسليم (اختياري)</summary>
+        <summary>📍 إضافة موقع التسليم إلى الملخص (اختياري)</summary>
         <div class="field">
           <label for="mapLink">رابط الدبوس من خرائط Google</label>
           <input id="mapLink" type="url" dir="ltr" maxlength="1500"
@@ -293,7 +244,6 @@
       </details>
 
       <div class="row">
-        <button id="send" class="whatsapp" type="button">فتح الطلب في واتساب المندوب</button>
         <button id="copyOrder" type="button">نسخ ملخص الطلب</button>
       </div>
       <p id="orderStatus" class="muted" role="status"></p>
@@ -313,11 +263,10 @@
   (() => {
     "use strict";
 
-    // نفس مصدر الكتالوج. هذه الصفحة تقرأ البيانات ولا تكتب عليها.
+    // تقرأ الصفحة من مصدر الكتالوج نفسه ولا تكتب عليه.
     const DB = "https://hhljyqelqnsltmasxgqv.supabase.co";
     const KEY = "sb_publishable_Xeo54iI9kxJ0n00f71A_yA_QNvmRC3H";
     const TABLE = "marsad_products_v3";
-    const WHATSAPP = "https://wa.me/966510047519";
     const CART_KEY = "marsad_order_cart_v1";
     const THEME_KEY = "marsad_theme_v1";
     const DISPLAY_PAGE = 48;
@@ -817,7 +766,7 @@
           const point = coords.latitude.toFixed(6) + "," + coords.longitude.toFixed(6);
           el("mapLink").value = "https://www.google.com/maps/search/?api=1&query=" +
             encodeURIComponent(point);
-          status.textContent = "أُضيف الموقع. راجعه قبل الإرسال.";
+          status.textContent = "أُضيف الموقع إلى الملخص. راجعه قبل النسخ.";
         }, failed, { timeout: 8000, maximumAge: 0 });
       } catch (_) { failed(); }
     }
@@ -839,7 +788,7 @@
         return "";
       }
 
-      const lines = ["مرصد | طلب تنسيق توصيل", ""];
+      const lines = ["مرصد | ملخص الطلب", ""];
       entries.forEach((item, i) => {
         lines.push((i + 1) + ". " + item.name + " × " + item.qty +
           (item.barcode ? " | باركود: " + item.barcode : ""));
@@ -875,7 +824,6 @@
       save(THEME_KEY, theme);
     });
 
-    el("courierChat").href = WHATSAPP;
     el("search").addEventListener("input", () => {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => renderProducts(true), 140);
@@ -919,24 +867,9 @@
       el("orderStatus").textContent = "أُزيل موقع التسليم.";
     });
 
-    el("send").addEventListener("click", () => {
+    el("copyOrder").addEventListener("click", async () => {
       el("copyText").hidden = true;
       el("copyText").value = "";
-      const text = orderMessage();
-      if (!text) return;
-
-      const url = WHATSAPP + "?text=" + encodeURIComponent(text);
-      if (url.length > 3800) {
-        showCopy(text);
-        el("orderStatus").textContent = "القائمة طويلة. انسخ الملخص وافتح واتساب من بطاقة المندوب.";
-        return;
-      }
-
-      el("orderStatus").textContent = "راجع الملخص ثم اضغط إرسال داخل واتساب.";
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
-
-    el("copyOrder").addEventListener("click", async () => {
       const text = orderMessage();
       if (!text) return;
 
